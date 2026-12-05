@@ -16,13 +16,29 @@ La app explota esas ventajas y se centra en lo que esa persona necesita primero:
 
 | Sección | Contenido |
 |---|---|
-| **Hoy** | Tarjetas con repetición espaciada (variante de SM-2): 236 palabras por orden de utilidad y 60 frases de supervivencia. Al principio la tarjeta va de español a traducción; cuando la palabra se ha acertado dos veces, se invierte (de traducción a español) para obligar a producir. |
-| **Práctica** | Rondas de 10 preguntas: significado, palabra española, comprensión auditiva, escritura y conjugación del presente (43 verbos, 21 irregulares). |
-| **Gramática** | 13 lecciones cortas escritas por contraste con el ucraniano/ruso/inglés, con tablas de conjugación, ejemplos con audio y una pregunta de comprobación. |
-| **Frases** | 8 situaciones (incluida emergencias, con el 112) y buscador en los cuatro idiomas. |
+| **Hoy** | Tarjetas con repetición espaciada (variante de SM-2): 236 palabras por orden de utilidad y 60 frases de supervivencia. Al principio la tarjeta va de español a traducción; cuando una palabra se ha acertado dos veces, se invierte y hay que decirla en español. Se puede contestar en voz alta: la app transcribe y marca en verde o rojo cada palabra. |
+| **Práctica** | Rondas de 10 preguntas en 7 modos: significado, palabra española, comprensión auditiva, escritura, **ordenar una frase** con fichas, **pronunciación** (escuchar y repetir con puntuación por palabra) y conjugación del presente (43 verbos, 21 irregulares). |
+| **Diálogos** | 6 situaciones reales (centro de salud, padrón, entrevista de trabajo, supermercado, farmacia, alquiler de piso) en formato chat. El alumno elige o **dice en voz alta** la respuesta que encaja; si falla, ve la traducción de lo que dijo y por qué no encaja. |
+| **Conversación con IA** | En las mismas situaciones, más una charla libre: la IA (Claude) hace de recepcionista, farmacéutica, jefe o vecino, habla a nivel A1, A2 o B1, **corrige cada frase con una explicación en el idioma del alumno** y propone dos respuestas posibles. Si el alumno escribe en ucraniano o ruso, le enseña cómo se dice en español. |
+| **Gramática** | 13 lecciones cortas escritas por contraste con el ucraniano, el ruso y el inglés, con tablas de conjugación, ejemplos con audio y una pregunta de comprobación. |
+| **Frases** | 8 situaciones (incluidas las emergencias, con el 112) y buscador en los cuatro idiomas. |
 | **Cómo aprender** | Plan de 12 semanas y reglas de estudio; marca en qué tramo va el alumno según las tarjetas vistas. |
 
-Además: interfaz en ucraniano, ruso o inglés; pronunciación en cirílico (ucraniano o ruso) con la sílaba tónica marcada; audio con la voz española del navegador (Web Speech API); progreso, racha y calendario de 4 semanas; copia de seguridad del progreso con un código para pasarlo a otro dispositivo.
+Además: interfaz en ucraniano, ruso o inglés; pronunciación en cirílico (ucraniano o ruso) con la sílaba tónica marcada; audio con voz española; progreso, racha y calendario de 4 semanas; progreso sincronizado con la cuenta cuando la página se abre en Claude, y copia de seguridad con un código.
+
+### Qué funciona dónde
+
+| Función | Abierta en Claude (artifact) | Alojada como web estática |
+|---|---|---|
+| Tarjetas, práctica escrita, diálogos con opciones, gramática, frases | Sí | Sí |
+| Voz española | Voz del sistema o de Claude | Voz del sistema (Chrome, Edge, Safari) |
+| Hablar con el micrófono | Dictado de Claude (Chrome y app de escritorio; solo usuarios de la organización) | Web Speech API (Chrome, Edge, Safari) |
+| Conversación con IA | Sí, con el permiso del usuario | No (la pestaña muestra solo los diálogos con opciones) |
+| Progreso sincronizado entre dispositivos | Sí, para usuarios con permiso de escritura | No (`localStorage` + código de copia) |
+
+## Revisión de los contenidos
+
+Todo el texto en ucraniano, ruso, inglés y español se ha revisado con tres revisiones independientes (una por idioma de destino y otra de español y gramática), con verificación en diccionarios (RAE/DPD, Fundéu, WordReference, slovnyk.ua, gramota.ru) en los casos dudosos. Se corrigieron 47 puntos: calcos del ruso en ucraniano, casos gramaticales (*називати себе Оленою*), falsos equivalentes (*tarjeta sanitaria* no es «медична картка»), la regla de la *r* vibrante, el matiz de *indefinido* con duración cerrada (*Ayer trabajé ocho horas*) y opciones de diálogo que podían encajar más de una.
 
 ## Stack
 
@@ -40,7 +56,11 @@ src/
   lib/translit.js   español → cirílico con acento tónico
   lib/srs.js        repetición espaciada y fechas locales
   lib/conjugate.js  presente de indicativo
-  data/             palabras, frases, lecciones, textos de interfaz
+  lib/speech.js     voz y micrófono (Claude o Web Speech API)
+  lib/match.js      comparación palabra a palabra de lo que se dijo
+  lib/tutor.js      instrucciones y validación de la conversación con IA
+  lib/sync.js       fusión del progreso entre dispositivos
+  data/             palabras, frases, lecciones, diálogos, textos de interfaz
 tests/              pruebas unitarias
 ```
 
@@ -83,13 +103,15 @@ En la app: la tarjeta muestra **la casa** con el artículo en rojo (femenino), l
 ## Decisiones técnicas
 
 1. **Transcripción por reglas, no por diccionario.** La ortografía española es casi fonética, así que `translit.js` deduce núcleos vocálicos (diptongos, hiatos, la *u* muda de *que/gui*, la *y* final), aplica la regla de acentuación y genera cirílico ucraniano o ruso con sus diferencias (ґ/г, і/и, є/е, э inicial). Con eso cualquier palabra o frase nueva tiene transcripción sin escribirla a mano.
-2. **Todo en el navegador.** El progreso se guarda en `localStorage` y se puede exportar e importar con un código. No hay servidor, cuentas ni datos personales que proteger, y la app funciona como página estática en cualquier hosting.
+2. **Todo en el navegador, y las funciones de Claude como extra.** La app es una página estática que funciona en cualquier hosting. Cuando se abre como artifact de Claude, detecta las capacidades disponibles (`sample` para la IA, `dictation` y `tts` para la voz, `db` y `user` para sincronizar) y las activa; si no están, oculta esos controles sin romper nada.
+3. **La IA devuelve JSON validado.** Cada turno envía la conversación completa y pide un objeto con respuesta, traducción, corrección y sugerencias. `tutor.js` lo valida y descarta lo que no encaja, así que una respuesta rara no rompe la interfaz.
 
 ## Limitaciones
 
 - El audio depende de que el sistema tenga una voz española; Chrome, Edge y Safari la traen.
 - La transcripción usa la pronunciación de España, pero *z* y *c* (ante e/i) se escriben como «с», porque el cirílico no tiene el sonido de la *th* inglesa; la lección de pronunciación lo explica.
-- El progreso vive en un solo navegador salvo que se use la copia de seguridad.
+- Fuera de Claude, el progreso vive en un solo navegador salvo que se use la copia de seguridad.
+- La conversación con IA y el dictado de Claude necesitan que quien abre la página tenga cuenta de Claude; el dictado, además, que pertenezca a la organización del propietario.
 
 ## Licencia
 
