@@ -38,7 +38,7 @@ Además: interfaz en ucraniano, ruso o inglés; pronunciación en cirílico (ucr
 
 ## Revisión de los contenidos
 
-Todo el texto en ucraniano, ruso, inglés y español se ha revisado con tres revisiones independientes (una por idioma de destino y otra de español y gramática), con verificación en diccionarios (RAE/DPD, Fundéu, WordReference, slovnyk.ua, gramota.ru) en los casos dudosos. Se corrigieron 47 puntos: calcos del ruso en ucraniano, casos gramaticales (*називати себе Оленою*), falsos equivalentes (*tarjeta sanitaria* no es «медична картка»), la regla de la *r* vibrante, el matiz de *indefinido* con duración cerrada (*Ayer trabajé ocho horas*) y opciones de diálogo que podían encajar más de una.
+Todo el texto en ucraniano, ruso, inglés y español se ha revisado con tres revisiones independientes (una por idioma de destino y otra de español y gramática), con verificación en diccionarios (RAE/DPD, Fundéu, WordReference, slovnyk.ua, gramota.ru) en los casos dudosos. Se aplicaron unas cuarenta correcciones: calcos del ruso en ucraniano, casos gramaticales (*називати себе Оленою*), falsos equivalentes (*tarjeta sanitaria* no es «медична картка»), la regla de la *r* vibrante, el matiz de *indefinido* con duración cerrada (*Ayer trabajé ocho horas*) y opciones de diálogo que podían encajar más de una.
 
 ## Stack
 
