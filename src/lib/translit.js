@@ -1,4 +1,5 @@
-// Spanish → Cyrillic pronunciation guide (Castilian Spanish, yeísmo).
+// Spanish → Cyrillic pronunciation guide (Castilian Spanish, yeísmo). z and c before e/i are written с
+// for lack of a Cyrillic θ; in Spain they sound like English th (see the lesson "sounds").
 // The stressed vowel is followed by U+0301 (combining acute), as in Slavic dictionaries.
 
 const VOWELS = 'aeiouáéíóúü';
@@ -82,7 +83,7 @@ function word(w0, lang) {
     if (c === 'u' && !m[i] && (w[i - 1] === 'q' || w[i - 1] === 'g')) continue;
     if (m[i]) {
       const base = PLAIN[c] || (c === 'y' ? 'i' : c);
-      const weakI = base === 'i' && !ACCENTED.includes(c) && (c === 'y' || i !== sIdx) && ns.some((g) => g.length > 1 && g.includes(i));
+      const weakI = base === 'i' && !ACCENTED.includes(c) && (c === 'y' || (i !== sIdx && w[i - 1] !== 'u')) && ns.some((g) => g.length > 1 && g.includes(i));
       if (weakI && inNucleusWithNext.has(i)) { t.push({ s: 'й', g: true, i }); continue; }
       if (weakI) { t.push({ s: 'й', i }); continue; }
       const map = { a: 'а', e: 'е', i: I, o: 'о', u: 'у' };
@@ -102,7 +103,7 @@ function word(w0, lang) {
         break;
       case 'y': push('й', { g: true }); break;
       case 'ñ': push('н'); push('й', { g: true, p: true }); break;
-      case 'r': if (n === 'r') { push('рр'); i++; } else push('р'); break;
+      case 'r': if (n === 'r') { push('рр'); i++; } else push(i === 0 || 'nls'.includes(w[i - 1]) ? 'рр' : 'р'); break;
       case 'b': case 'v': push('б'); break;
       case 'z': case 's': push('с'); break;
       case 'x': push('кс'); break;

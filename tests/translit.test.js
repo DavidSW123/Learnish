@@ -41,3 +41,9 @@ test('Russian transcription', () => {
 test('phrases keep punctuation and drop ¿ ¡', () => {
   assert.equal(translit('¿Cómo estás?', 'uk'), `ко${A}мо еста${A}с?`);
 });
+
+test('ui diphthong glides on the u, and r trills at the start of a word', () => {
+  assert.equal(translit('cuidado', 'uk'), `куіда${A}до`);
+  assert.equal(translit('reloj', 'ru'), `ррело${A}х`);
+  assert.equal(translit('pero', 'ru'), `пе${A}ро`);
+});

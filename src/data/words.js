@@ -16,7 +16,7 @@ usted|Ви (ввічливо)|Вы (вежливо)|you (formal)|pron
 él|він|он|he|pron
 ella|вона|она|she|pron
 nosotros|ми|мы|we|pron
-vosotros|ви (кілька людей)|вы (несколько человек)|you (plural)|pron
+vosotros|ви (кілька людей, неформально)|вы (несколько человек, неформально)|you (plural, informal)|pron
 ellos|вони|они|they|pron
 ser|бути (хто, який)|быть (кто, какой)|to be (identity)|verb
 estar|бути (де, як почуваєшся)|быть (где, как себя чувствуешь)|to be (place, state)|verb
@@ -25,7 +25,7 @@ querer|хотіти|хотеть|to want|verb
 poder|могти|мочь|can, to be able|verb
 ir|йти, їхати|идти, ехать|to go|verb
 hacer|робити|делать|to do, to make|verb
-hablar|розмовляти|разговаривать|to speak|verb
+hablar|говорити, розмовляти|говорить, разговаривать|to speak|verb
 necesitar|потребувати|нуждаться|to need|verb
 entender|розуміти|понимать|to understand|verb
 qué|що|что|what|q
@@ -62,10 +62,10 @@ todo|все|всё|everything|basic
 nada|нічого|ничего|nothing|basic
 algo|щось|что-то|something|basic
 mucho|багато|много|a lot|basic
-poco|мало|мало|a little|basic
+poco|мало|мало|little, not much|basic
 ya|вже|уже|already|time
 todavía|ще|ещё|still, yet|time
-saber|знати (факт), вміти|знать (факт), уметь|to know (a fact)|verb
+saber|знати (факт), вміти|знать (факт), уметь|to know (a fact); to know how to|verb
 conocer|знати (людину, місце)|знать (человека, место)|to know (a person, place)|verb
 decir|казати|говорить, сказать|to say|verb
 ver|бачити|видеть|to see|verb
@@ -82,7 +82,7 @@ llamar|дзвонити, кликати|звонить, звать|to call|verb
 llamarse|називатися (мене звати)|называться (меня зовут)|to be called|verb
 esperar|чекати; сподіватися|ждать; надеяться|to wait; to hope|verb
 tomar|брати; пити|брать; пить|to take; to drink|verb
-llegar|прибувати|прибывать|to arrive|verb
+llegar|приїжджати, приходити|приезжать, приходить|to arrive|verb
 salir|виходити|выходить|to go out, to leave|verb
 volver|повертатися|возвращаться|to come back|verb
 pensar|думати|думать|to think|verb
@@ -161,7 +161,7 @@ la farmacia|аптека|аптека|pharmacy|city
 el hospital|лікарня|больница|hospital|city
 el banco|банк; лавка|банк; скамейка|bank; bench|city
 la escuela|школа|школа|school|city
-el ayuntamiento|міська рада|мэрия|town hall|city
+el ayuntamiento|мерія, міська рада|мэрия|town hall|city
 la estación|вокзал, станція|вокзал, станция|station|city
 el autobús|автобус|автобус|bus|city
 el tren|поїзд|поезд|train|city
@@ -223,10 +223,10 @@ caro|дорогий|дорогой|expensive|adj
 barato|дешевий|дешёвый|cheap|adj
 fácil|легкий|лёгкий|easy|adj
 difícil|складний|трудный|difficult|adj
-abierto|відкритий|открытый|open|adj
-cerrado|закритий|закрытый|closed|adj
+abierto|відкритий, відчинений|открытый|open|adj
+cerrado|закритий, зачинений|закрытый|closed|adj
 cansado|втомлений|уставший|tired|adj
-contento|задоволений, радий|довольный, радостный|glad, happy|adj
+contento|задоволений, радий|довольный, рад|glad, happy|adj
 enfermo|хворий|больной|ill|adj
 libre|вільний|свободный|free|adj
 ocupado|зайнятий|занятый|busy|adj
