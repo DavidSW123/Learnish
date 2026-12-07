@@ -4,3 +4,6 @@ Thumbs.db
 .env
 *.log
 coverage/
+
+# Drafts from content writers, merged into src/data before release
+src/data/more/

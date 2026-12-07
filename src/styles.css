@@ -205,6 +205,18 @@ h3{font-size:17px;margin:0 0 8px}
 .note.aink{font-weight:500;background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
 .aink a{color:var(--blueInk);font-weight:700}
 
+/* Reading */
+.lvhead{font:700 18px/1.2 var(--display);margin:26px 0 0}
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--yellow);color:#0b2a55;font-weight:700;font-size:13px}
+.reader{max-width:760px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,28px)}
+.rline{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rtext{border:0;background:none;text-align:left;font-size:19px;line-height:1.5;padding:4px 0;flex:1 1 260px;min-height:44px}
+.rtext[aria-expanded=true]{color:var(--blueInk)}
+.rline .mean{flex-basis:100%;color:var(--muted);font-size:16px;padding-left:2px}
+.tenses{margin-top:-8px}
+.chip.small{min-height:40px;font-size:14px;padding:6px 12px}
+table.conj caption{text-align:left;font-weight:700;color:var(--blueInk);padding:6px 10px}
+
 /* Grammar */
 .gram{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start}
 .lessonlist{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:sticky;top:12px}

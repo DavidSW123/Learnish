@@ -1,21 +1,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const src = new URL('../src/', import.meta.url);
+const srcDir = fileURLToPath(new URL('../src/', import.meta.url));
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 
-test('the service worker precaches files that exist, including every module and data file', () => {
-  const sw = readFileSync(new URL('sw.js', src), 'utf8');
+test('the service worker precaches every script and icon the app ships', () => {
+  const sw = readFileSync(join(srcDir, 'sw.js'), 'utf8');
   const files = [...sw.match(/const FILES = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]).filter((f) => f !== './');
-  for (const f of files) assert.ok(existsSync(new URL(f, src)), `missing ${f}`);
-  for (const dir of ['lib', 'data']) {
-    const app = readFileSync(new URL('app.js', src), 'utf8');
-    for (const m of app.matchAll(new RegExp(`'\\./(${dir}/[^']+)'`, 'g'))) assert.ok(files.includes(m[1]), `${m[1]} not cached`);
-  }
+  for (const f of files) assert.ok(existsSync(join(srcDir, f)), `missing ${f}`);
+  const shipped = walk(srcDir).map((p) => relative(srcDir, p)).filter((f) => /\.(js|png|css)$/.test(f) && f !== 'sw.js' && !f.startsWith('data/more'));
+  for (const f of shipped) assert.ok(files.includes(f), `${f} is not cached for offline use`);
 });
 
 test('the manifest points at icons that exist', () => {
-  const m = JSON.parse(readFileSync(new URL('manifest.webmanifest', src), 'utf8'));
+  const m = JSON.parse(readFileSync(join(srcDir, 'manifest.webmanifest'), 'utf8'));
   assert.equal(m.display, 'standalone');
-  for (const i of m.icons) assert.ok(existsSync(new URL(i.src, src)), i.src);
+  for (const i of m.icons) assert.ok(existsSync(join(srcDir, i.src)), i.src);
 });

@@ -5,7 +5,8 @@ import { DIALOGUES, FREE_CHAT } from './data/dialogues.js';
 import { t, pick, LANGS, PLAN } from './data/i18n.js';
 import { translit, stressIndex, nuclei } from './lib/translit.js';
 import { dayStr, addDays, review, nextInterval, buildQueue, streak, AGAIN, HARD, GOOD, EASY } from './lib/srs.js';
-import { conjugate, PERSONS, DRILL_VERBS } from './lib/conjugate.js';
+import { conjugate, PERSONS, DRILL_VERBS, TENSES } from './lib/conjugate.js';
+import { READINGS } from './data/readings.js';
 import { compare, bestOption, words as splitWords, tokens } from './lib/match.js';
 import { createSpeech } from './lib/speech.js';
 import { buildInput, parseAnswer } from './lib/tutor.js';
@@ -15,7 +16,7 @@ import { CLAUDE_URL } from './config.js';
 {
   const KEY = 'espanol-rapido-v1';
   const inClaude = !!window.claude?.use;
-  const VIEWS = ['today', 'practice', 'dialogues', 'grammar', 'phrases', 'plan'];
+  const VIEWS = ['today', 'practice', 'dialogues', 'reading', 'grammar', 'phrases', 'plan'].filter((v) => v !== 'reading' || READINGS.length);
   const ALL = [...WORDS, ...PHRASES];
   const BY_ID = Object.fromEntries(ALL.map((x) => [x.id, x]));
   const IDX = { uk: 1, ru: 2, en: 3 };
@@ -277,7 +278,8 @@ import { CLAUDE_URL } from './config.js';
       const verb = DRILL_VERBS[Math.floor(Math.random() * DRILL_VERBS.length)];
       const p = Math.floor(Math.random() * 6);
       const w = WORDS.find((x) => x.es === verb);
-      return { mode, verb, p, gloss: w ? meaning(w) : '', answer: conjugate(verb)[p] };
+      const tense = TENSES.includes(S.tense) ? S.tense : 'pres';
+      return { mode, verb, p, tense, gloss: w ? meaning(w) : '', answer: conjugate(verb, tense)[p] };
     }
     if (mode === 'build') {
       const it = shuffle(SENTENCES)[0];
@@ -298,7 +300,8 @@ import { CLAUDE_URL } from './config.js';
   function startRound() { P = { n: 10, i: 0, res: [], q: newQuestion(), picked: null, typed: '' }; }
 
   function renderPractice() {
-    if (!P || (P.q.mode !== S.mode && P.picked === null)) startRound();
+    if (!P || (P.picked === null && (P.q.mode !== S.mode || (P.q.mode === 'conj' && P.q.tense !== (S.tense || 'pres'))))) startRound();
+    const tenses = S.mode === 'conj' ? `<div class="chips tenses" role="group" aria-label="${esc(tr('tense'))}">${TENSES.map((tn) => `<button type="button" class="chip small" data-tense="${tn}" aria-pressed="${(S.tense || 'pres') === tn}">${esc(tr('t_' + tn))}</button>`).join('')}</div>` : '';
     const modes = MODES.filter(([m]) => m !== 'speak' || SP.canListen() || S.mode === 'speak')
       .map(([m, k]) => `<button type="button" class="chip" data-mode="${m}" aria-pressed="${S.mode === m}">${esc(tr(k))}</button>`).join('');
     const pips = Array.from({ length: P.n }, (_, i) => `<i class="${i < P.res.length ? (P.res[i] ? 'ok' : 'no') : i === P.i ? 'cur' : ''}"></i>`).join('');
@@ -315,7 +318,7 @@ import { CLAUDE_URL } from './config.js';
       if (q.mode === 'reverse') prompt = `<div class="hint">${esc(tr('qReverse'))}</div><div class="prompt">${esc(meaning(q.it))}</div>`;
       if (q.mode === 'listen') prompt = `<div class="hint">${esc(tr('qListen'))}</div>${SP.canSpeak() ? `<button type="button" class="say" data-say="${esc(q.it.es)}" style="min-height:72px;padding:0 28px;font-size:18px">${SPEAKER}${esc(tr('replay'))}</button>` : `<p>${esc(tr('noVoice'))}</p>`}`;
       if (q.mode === 'spell') prompt = `<div class="hint">${esc(tr('qSpell'))}</div><div class="prompt">${esc(meaning(q.it))}</div>`;
-      if (q.mode === 'conj') prompt = `<div class="hint">${esc(tr('qConj'))}</div><div class="prompt">${esc(PERSONS[q.p])} · <span class="es" style="font-size:inherit">${esc(q.verb)}</span></div>${q.gloss ? `<div class="hint">${esc(q.gloss)}</div>` : ''}`;
+      if (q.mode === 'conj') prompt = `<div class="hint">${esc(tr('qConjT'))}: <b>${esc(tr('t_' + q.tense))}</b></div><div class="prompt">${esc(PERSONS[q.p])} · <span class="es" style="font-size:inherit">${esc(q.verb)}</span></div>${q.gloss ? `<div class="hint">${esc(q.gloss)}</div>` : ''}`;
       if (q.mode === 'build') {
         prompt = `<div class="hint">${esc(tr('qBuild'))}</div><div class="prompt">${esc(meaning(q.it))}</div>`;
         const placedSet = new Set(q.placed);
@@ -351,7 +354,7 @@ import { CLAUDE_URL } from './config.js';
         <div class="qfoot"><span class="hint">${esc(tr('score'))}: ${Math.min(P.i + 1, P.n)} / ${P.n}</span>
         ${answered ? `<button class="btn" type="button" data-act="next" id="nextBtn">${esc(tr('next'))}</button>` : ''}</div>`;
     }
-    $('v-practice').innerHTML = `<div class="modes" role="group">${modes}</div><div class="quiz"><div class="qcard"><div class="pips">${pips}</div>${body}</div>
+    $('v-practice').innerHTML = `<div class="modes" role="group">${modes}</div>${tenses}<div class="quiz"><div class="qcard"><div class="pips">${pips}</div>${body}</div>
       ${['meaning', 'reverse', 'listen', 'spell'].includes(S.mode) ? `<p class="hint">${esc(tr('poolNote'))}</p>` : ''}</div>`;
   }
   function answer(given) {
@@ -581,6 +584,42 @@ import { CLAUDE_URL } from './config.js';
     noteTimer = setTimeout(() => { el.hidden = true; }, ms);
   }
 
+  // ---------- reading: graded texts ----------
+  let R = null; // { id, open: Set of line indexes showing a translation, picked: { q: option } }
+  function renderReading() {
+    if (!R) {
+      const levels = ['A1', 'A2'].map((lv) => {
+        const items = READINGS.filter((r) => r.level.startsWith(lv)).map((r) => `<li class="scene"><div><h3>${esc(r.t[L()])}${S.read?.[r.id] ? ' <span class="okmark">✓</span>' : ''}</h3>
+          <p>${esc(r.lines[0][0])}</p></div><div class="row"><span class="badge">${esc(r.level)}</span><button class="btn" type="button" data-read="${esc(r.id)}">${esc(tr('readIt'))}</button></div></li>`).join('');
+        return items ? `<h3 class="lvhead">${esc(tr('level'))} ${lv}</h3><ul class="scenes">${items}</ul>` : '';
+      }).join('');
+      $('v-reading').innerHTML = `<h2>${esc(tr('reading'))}</h2><p class="muted lead">${esc(tr('readLead'))}</p>${levels || `<p class="muted">${esc(tr('nothing'))}</p>`}`;
+      return;
+    }
+    const r = READINGS.find((x) => x.id === R.id);
+    const n = IDX[L()];
+    const lines = r.lines.map((l, k) => `<p class="rline"><button type="button" class="rtext" data-rline="${k}" aria-expanded="${R.open.has(k)}"><span class="esline">${esHTML(l[0])}</span></button>${sayBtn(l[0], true)}
+      ${R.open.has(k) ? `<span class="mean">${esc(l[n])}</span>` : ''}</p>`).join('');
+    const qs = r.q.map((q, qi) => {
+      const picked = R.picked[qi];
+      return `<div class="checkq"><div class="esline" style="font-size:19px">${esHTML(q.es)}</div><div class="mean">${esc(q[L()])}</div>
+        <div class="opts">${q.o.map((o, oi) => {
+          const cls = picked === undefined ? '' : oi === q.a ? ' ok' : oi === picked ? ' no' : '';
+          return `<button type="button" class="opt${cls}" data-rq="${qi}" data-ro="${oi}" ${picked !== undefined && picked === q.a ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div></div>`;
+    }).join('');
+    $('v-reading').innerHTML = `<div class="chathead"><button class="btn alt" type="button" data-act="readBack">← ${esc(tr('backToList'))}</button>
+      <div><h2>${esc(r.t[L()])}</h2><p class="muted">${esc(tr('readHint'))}</p></div><span class="badge">${esc(r.level)}</span></div>
+      <div class="row" style="margin-bottom:12px">${SP.canSpeak() ? `<button class="btn" type="button" data-act="readAll">${SPEAKER}${esc(tr('listenAll'))}</button>` : ''}
+      <button class="btn alt" type="button" data-act="readTr">${esc(tr('allTr'))}</button></div>
+      <article class="reader">${lines}</article><h3>${esc(tr('checkYourself'))}</h3>${qs}`;
+  }
+  function answerReading(qi, oi) {
+    const r = READINGS.find((x) => x.id === R.id);
+    R.picked[qi] = oi;
+    if (r.q.every((q, k) => R.picked[k] === q.a) && !S.read?.[r.id]) { S.read = { ...(S.read || {}), [r.id]: true }; save(); }
+    renderReading();
+  }
+
   // ---------- grammar ----------
   let G = { lesson: null, picked: null };
   function renderGrammar() {
@@ -588,8 +627,9 @@ import { CLAUDE_URL } from './config.js';
     const list = LESSONS.map((x) => `<li><button type="button" data-lesson="${x.id}" aria-current="${x.id === les.id}"><span class="mark${S.done.includes(x.id) ? ' on' : ''}"></span><span>${esc(x.t[L()])}</span></button></li>`).join('');
     const sel = `<select class="lessonsel" id="lessonSel" aria-label="${esc(tr('lessons'))}">${LESSONS.map((x) => `<option value="${x.id}" ${x.id === les.id ? 'selected' : ''}>${S.done.includes(x.id) ? '✓ ' : ''}${esc(x.t[L()])}</option>`).join('')}</select>`;
     const paras = les.b[L()].split('\n').map((p) => `<p>${esc(p)}</p>`).join('');
-    const conj = les.conj ? `<div class="scroll"><table class="conj"><thead><tr><th></th>${les.conj.map((v) => `<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>
-      ${PERSONS.map((p, i) => `<tr><td>${esc(p)}</td>${les.conj.map((v) => `<td>${esc(conjugate(v)[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    const tense = les.tense || 'pres';
+    const conj = les.conj ? `<div class="scroll"><table class="conj"><caption>${esc(tr('t_' + tense))}</caption><thead><tr><th></th>${les.conj.map((v) => `<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>
+      ${PERSONS.map((p, i) => `<tr><td>${esc(p)}</td>${les.conj.map((v) => `<td>${esc(conjugate(v, tense)[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
     const ex = `<h3>${esc(tr('examples'))}</h3><div class="scroll"><table class="ex"><tbody>${les.ex.map((e) => `<tr><td>${sayBtn(e[0], true)}</td><td><div class="esline">${esHTML(e[0])}</div>${trHTML(e[0])}</td><td>${esc(e[IDX[L()]])}</td></tr>`).join('')}</tbody></table></div>`;
     const ck = les.check;
     const st = G.lesson === les.id ? G : { picked: null };
@@ -652,7 +692,7 @@ import { CLAUDE_URL } from './config.js';
     const v = currentView();
     renderChrome();
     VIEWS.forEach((x) => { $(`v-${x}`).hidden = x !== v; });
-    ({ today: renderToday, practice: renderPractice, dialogues: renderDialogues, grammar: renderGrammar, phrases: renderPhrases, plan: renderPlan })[v]();
+    ({ today: renderToday, practice: renderPractice, dialogues: renderDialogues, reading: renderReading, grammar: renderGrammar, phrases: renderPhrases, plan: renderPlan })[v]();
   }
   window.addEventListener('hashchange', () => { if (mic) SP.stop(); render(); window.scrollTo(0, 0); });
 
@@ -677,6 +717,13 @@ import { CLAUDE_URL } from './config.js';
       if (G.picked === les.check.a && !S.done.includes(les.id)) { S.done.push(les.id); save(); }
       renderGrammar();
     } else if (d.sit) { S.sit = d.sit; query = ''; save(); renderPhrases(); }
+    else if (d.tense) { S.tense = d.tense; save(); startRound(); renderPractice(); }
+    else if (d.read) { R = { id: d.read, open: new Set(), picked: {} }; renderReading(); window.scrollTo(0, 0); }
+    else if (d.rline !== undefined) { const k = Number(d.rline); R.open.has(k) ? R.open.delete(k) : R.open.add(k); renderReading(); }
+    else if (d.rq !== undefined) { answerReading(Number(d.rq), Number(d.ro)); }
+    else if (d.act === 'readBack') { R = null; renderReading(); }
+    else if (d.act === 'readAll') { const r = READINGS.find((x) => x.id === R.id); say(r.lines.map((l) => l[0]).join(' ')); }
+    else if (d.act === 'readTr') { const r = READINGS.find((x) => x.id === R.id); R.open = R.open.size === r.lines.length ? new Set() : new Set(r.lines.map((_, k) => k)); renderReading(); }
     else if (d.dlg) startScript(d.dlg);
     else if (d.ai) startAI(d.ai);
     else if (d.pick !== undefined) pickOption(Number(d.pick));

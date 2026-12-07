@@ -31,12 +31,13 @@ export function mergeState(local, remote) {
     extra: maxByKey(local.extra, remote.extra),
     done: [...new Set([...(local.done || []), ...(remote.done || [])])],
     dlg: { ...(remote.dlg || {}), ...(local.dlg || {}) },
+    read: { ...(remote.read || {}), ...(local.read || {}) },
     updated: Math.max(local.updated || 0, remote.updated || 0),
   };
 }
 
 // True when merging changed nothing that matters for the copy given.
 export function sameProgress(a, b) {
-  const key = (s) => JSON.stringify([s.cards, s.log, s.done, s.dlg || {}]);
+  const key = (s) => JSON.stringify([s.cards, s.log, s.done, s.dlg || {}, s.read || {}]);
   return key(a) === key(b);
 }
