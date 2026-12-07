@@ -1,5 +1,5 @@
 // Offline support for the installed app. Bump VERSION when files change.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `espanol-rapido-${VERSION}`;
 const FILES = [
   './', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest',

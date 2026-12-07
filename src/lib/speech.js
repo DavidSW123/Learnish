@@ -1,8 +1,9 @@
 // Spanish voice output and speech input, with whatever the browser or host offers.
-// Output: a Spanish system voice (Web Speech API), else the host's tts, else any system voice.
+// Output: inside Claude the host's tts, else the browser's Spanish voice (Web Speech API);
+// each falls back to the other, and onIssue('silent') reports when no voice works.
 // Input: the host's dictation, else the Web Speech API recogniser (Chromium, Safari).
 
-export function createSpeech({ rate = () => 0.9, onChange = () => {} } = {}) {
+export function createSpeech({ rate = () => 0.9, onChange = () => {}, onIssue = () => {} } = {}) {
   const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
   const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
   let esVoice = null;
@@ -51,20 +52,57 @@ export function createSpeech({ rate = () => 0.9, onChange = () => {} } = {}) {
     s.onEnd?.(text ? null : error || 'empty');
   }
 
+  // Keeps the utterance referenced until it ends: Chrome may otherwise drop it mid-sentence.
+  let current = null;
+
+  function speakSynth(clean) {
+    if (!esVoice) pickVoice(); // Safari fills the voice list late and may never fire voiceschanged
+    try {
+      // Cancelling an idle engine right before speak() makes Chrome on Android drop the new utterance.
+      if (synth.speaking || synth.pending) synth.cancel();
+      if (synth.paused) synth.resume();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = esVoice?.lang?.replace('_', '-') || 'es-ES';
+      if (esVoice) u.voice = esVoice;
+      u.rate = rate();
+      u.volume = 1;
+      let started = false;
+      u.onstart = () => { started = true; };
+      u.onend = () => { if (current === u) current = null; };
+      u.onerror = (e) => {
+        if (current === u) current = null;
+        if (e.error !== 'interrupted' && e.error !== 'canceled') fallback(clean);
+      };
+      current = u;
+      synth.speak(u);
+      // Nothing started after 2.5 s: the browser has no working voice. Try the host voice, else tell the page.
+      setTimeout(() => { if (!started && current === u) { current = null; synth.cancel(); fallback(clean); } }, 2500);
+    } catch {
+      fallback(clean);
+    }
+  }
+
+  function speakHost(clean, onFail) {
+    tts.speak(clean, { language: 'es', rate: Math.max(0.7, rate()) }).catch((e) => {
+      if (e?.code === 'not_granted') { tts = null; onChange(); }
+      if (e?.code !== 'viewer_stopped' && e?.code !== 'busy') onFail();
+    });
+  }
+
+  let fellBack = false;
+  function fallback(clean) {
+    if (tts && !fellBack) { fellBack = true; speakHost(clean, () => onIssue('silent')); return; }
+    onIssue('silent');
+  }
+
+  // Inside Claude the host voice is the reliable one (mobile app web views often have no system voice);
+  // elsewhere the browser's own voice is used.
   function speak(text) {
     const clean = text.replace(/\.\.\./g, ' ').replace(/[«»]/g, '');
-    if (synth && (esVoice || !tts)) {
-      try {
-        synth.cancel();
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = 'es-ES';
-        if (esVoice) u.voice = esVoice;
-        u.rate = rate();
-        synth.speak(u);
-      } catch { /* blocked */ }
-      return;
-    }
-    if (tts) tts.speak(clean, { language: 'es', rate: Math.max(0.7, rate()) }).catch(() => {});
+    fellBack = false;
+    if (tts) { fellBack = true; speakHost(clean, () => (synth ? speakSynth(clean) : onIssue('silent'))); return; }
+    if (synth) { speakSynth(clean); return; }
+    onIssue('silent');
   }
 
   // Must be called straight from a click. Returns a stop function.
@@ -124,6 +162,7 @@ export function createSpeech({ rate = () => 0.9, onChange = () => {} } = {}) {
     listen,
     stop,
     canSpeak: () => !!synth || !!tts,
+    hasSpanishVoice: () => { if (!esVoice) pickVoice(); return !!esVoice || !!tts; },
     canListen: () => !!dict || (!!SR && !srBlocked),
     listening: () => !!session,
   };

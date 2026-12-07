@@ -120,7 +120,7 @@ En la app: la tarjeta muestra **la casa** con el artículo en rojo (femenino), l
 
 ## Limitaciones
 
-- El audio depende de que el sistema tenga una voz española; Chrome, Edge y Safari la traen.
+- Fuera de Claude, el audio usa la voz española del sistema. Si el móvil no la tiene instalada, la app lo detecta y explica cómo instalarla (Ajustes → botón «Probar el sonido»). Dentro de Claude usa la voz de Claude y, si falla, la del sistema.
 - La transcripción usa la pronunciación de España, pero *z* y *c* (ante e/i) se escriben como «с», porque el cirílico no tiene el sonido de la *th* inglesa; la lección de pronunciación lo explica.
 - Fuera de Claude, el progreso vive en un solo navegador salvo que se use la copia de seguridad.
 - La conversación con IA y el dictado de Claude necesitan que quien abre la página tenga cuenta de Claude; el dictado, además, que pertenezca a la organización del propietario.

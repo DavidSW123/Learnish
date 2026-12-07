@@ -97,7 +97,12 @@ import { CLAUDE_URL } from './config.js';
   }
 
   // ---------- speech ----------
-  const SP = createSpeech({ rate: () => S.settings.rate, onChange: () => softRender() });
+  let lastIssue = 0;
+  const SP = createSpeech({
+    rate: () => S.settings.rate,
+    onChange: () => softRender(),
+    onIssue: () => { if (Date.now() - lastIssue > 30000) { lastIssue = Date.now(); alertNote(tr('noSound'), 12000); } },
+  });
   const say = (text) => SP.speak(text);
   const sayBtn = (text, icon = false) => (SP.canSpeak()
     ? `<button type="button" class="say${icon ? ' icon' : ''}" data-say="${esc(text)}" aria-label="${esc(tr('listen'))}">${SPEAKER}${icon ? '' : esc(tr('listen'))}</button>` : '');
@@ -567,13 +572,13 @@ import { CLAUDE_URL } from './config.js';
   }
   function softRenderForce() { if ($('settings').hidden) render(); }
   let noteTimer = null;
-  function alertNote(text) {
+  function alertNote(text, ms = 4000) {
     let el = $('toast');
     if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); }
     el.textContent = text;
     el.hidden = false;
     clearTimeout(noteTimer);
-    noteTimer = setTimeout(() => { el.hidden = true; }, 4000);
+    noteTimer = setTimeout(() => { el.hidden = true; }, ms);
   }
 
   // ---------- grammar ----------
@@ -630,6 +635,8 @@ import { CLAUDE_URL } from './config.js';
       <div class="field"><label for="sDeck">${esc(tr('deck'))}</label><select id="sDeck">${opt('words', s.deck, tr('deckWords'))}${opt('phrases', s.deck, tr('deckPhrases'))}${opt('both', s.deck, tr('deckBoth'))}</select></div>
       <div class="field"><label for="sNew">${esc(tr('newPerDay'))}</label><select id="sNew">${[5, 10, 15, 20, 30].map((n) => opt(n, s.newPerDay, String(n))).join('')}</select></div>
       <div class="field"><label for="sRate">${esc(tr('rate'))}</label><select id="sRate">${opt(0.7, s.rate, tr('slow'))}${opt(0.9, s.rate, tr('normal'))}${opt(1, s.rate, '1×')}</select></div>
+      <div class="field"><button class="btn alt" type="button" data-say="${esc(tr('testPhrase'))}">${SPEAKER}${esc(tr('testSound'))}</button>
+        <p class="hint" style="margin:0">${esc(tr('noSound'))}</p></div>
       <label class="check"><input type="checkbox" id="sTr" ${s.translit ? 'checked' : ''}>${esc(tr('showTr'))}</label>
       <label class="check"><input type="checkbox" id="sAuto" ${s.autoplay ? 'checked' : ''}>${esc(tr('autoplay'))}</label>
       <div class="field"><span class="lab">${esc(tr('backup'))}</span><p class="hint" style="margin:0">${esc(dbOn ? tr('syncOn') : tr('backupNote'))}</p>
