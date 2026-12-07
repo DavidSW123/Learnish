@@ -10,9 +10,11 @@ import { compare, bestOption, words as splitWords, tokens } from './lib/match.js
 import { createSpeech } from './lib/speech.js';
 import { buildInput, parseAnswer } from './lib/tutor.js';
 import { mergeState, sameProgress } from './lib/sync.js';
+import { CLAUDE_URL } from './config.js';
 
 {
   const KEY = 'espanol-rapido-v1';
+  const inClaude = !!window.claude?.use;
   const VIEWS = ['today', 'practice', 'dialogues', 'grammar', 'phrases', 'plan'];
   const ALL = [...WORDS, ...PHRASES];
   const BY_ID = Object.fromEntries(ALL.map((x) => [x.id, x]));
@@ -393,7 +395,8 @@ import { mergeState, sameProgress } from './lib/sync.js';
     const free = aiState === 'on' ? `<li class="scene ai"><div><h3>${esc(FREE_CHAT.t[L()])}</h3><p>${esc(FREE_CHAT.d[L()])}</p></div>
       <div class="row"><button class="btn" type="button" data-ai="free">${esc(tr('withAI'))}</button></div></li>` : '';
     $('v-dialogues').innerHTML = `<h2>${esc(tr('dialogues'))}</h2><p class="muted lead">${esc(tr('dlgLead'))}${aiState === 'on' ? ' ' + esc(tr('aiLead')) : ''}</p>
-      ${aiState === 'off' ? `<p class="hint">${esc(tr('aiOff'))}</p>` : ''}
+      ${aiState === 'off' && inClaude ? `<p class="hint">${esc(tr('aiOff'))}</p>` : ''}
+      ${aiState === 'off' && !inClaude && CLAUDE_URL ? `<p class="note aink">${esc(tr('aiElsewhere'))} <a href="${esc(CLAUDE_URL)}" target="_blank" rel="noopener">${esc(tr('openClaude'))}</a></p>` : ''}
       <ul class="scenes">${free}${cards}</ul>`;
   }
 
@@ -738,6 +741,10 @@ import { mergeState, sameProgress } from './lib/sync.js';
 
   // ---------- start ----------
   render();
+  // Installed app (GitHub Pages and other hosting): work offline. Inside Claude service workers are not allowed.
+  if (!inClaude && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
   if (window.claude?.use) {
     window.claude.use('sample').then((s) => { sample = s; aiState = s ? 'on' : 'off'; if (currentView() === 'dialogues') softRender(); }, () => { aiState = 'off'; });
     initSync();

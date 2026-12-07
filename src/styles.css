@@ -201,6 +201,9 @@ h3{font-size:17px;margin:0 0 8px}
 .aiform .row{justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:20;max-width:calc(100% - 32px)}
 
+.note.aink{font-weight:500;background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
+.aink a{color:var(--blueInk);font-weight:700}
+
 /* Grammar */
 .gram{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start}
 .lessonlist{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:sticky;top:12px}

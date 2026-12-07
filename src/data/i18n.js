@@ -96,6 +96,8 @@ const T = {
   tapTr: ['Переклад', 'Перевод', 'Translation'],
   aiError: ['AI зараз не відповідає. Спробуйте ще раз за хвилину.', 'AI сейчас не отвечает. Попробуйте ещё раз через минуту.', 'The AI is not answering right now. Try again in a minute.'],
   aiOff: ['Розмова з AI недоступна в цьому вікні. Діалоги з варіантами відповідей працюють завжди.', 'Разговор с AI недоступен в этом окне. Диалоги с вариантами ответов работают всегда.', 'The AI conversation is not available here. The dialogues with answer choices always work.'],
+  aiElsewhere: ['Розмова з AI, яка виправляє помилки, є у версії застосунку в Claude. Для неї потрібен безкоштовний акаунт Claude.', 'Разговор с AI, который исправляет ошибки, есть в версии приложения в Claude. Для него нужен бесплатный аккаунт Claude.', 'The AI conversation that corrects your mistakes is in the Claude version of the app. It needs a free Claude account.'],
+  openClaude: ['Відкрити версію в Claude', 'Открыть версию в Claude', 'Open the Claude version'],
   aiNote: ['Для відповіді ваші повідомлення надсилаються до Claude.', 'Для получения ответа ваши сообщения отправляются в Claude.', 'Your messages are sent to Claude to get a reply.'],
   level: ['Рівень', 'Уровень', 'Level'],
   lvA1: ['Початковий (A1)', 'Начинающий (A1)', 'Beginner (A1)'],

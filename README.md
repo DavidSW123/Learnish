@@ -77,6 +77,18 @@ npm start          # sirve src/ en http://localhost:3000
 
 Sin Node vale cualquier servidor estático, por ejemplo `python3 -m http.server -d src 8000`. Abrir `index.html` directamente con `file://` no funciona porque los navegadores bloquean los módulos ES en ese modo.
 
+### Publicarla en GitHub Pages e instalarla en el móvil
+
+El workflow `.github/workflows/pages.yml` pasa las pruebas y publica la carpeta `src/` en GitHub Pages en cada push a `main`. Solo hay que activarlo una vez: en el repositorio, **Settings → Pages → Build and deployment → Source: GitHub Actions**. La app queda en `https://<usuario>.github.io/spanish-for-ukrainians/`.
+
+Es una PWA (`manifest.webmanifest` + `sw.js`):
+- **Android (Chrome):** menú ⋮ → *Instalar app*.
+- **iPhone (Safari):** Compartir → *Añadir a pantalla de inicio*.
+
+Una vez instalada se abre a pantalla completa con su icono y funciona sin conexión. Al cambiar archivos, sube `VERSION` en `src/sw.js` para que los móviles descarguen la versión nueva.
+
+En esta versión el micrófono usa el reconocimiento de voz del navegador. En Chrome, el audio se envía a Google para transcribirlo. La conversación con IA solo está en la versión de Claude, cuyo enlace se configura en `src/config.js`.
+
 ## Ejemplo de uso
 
 Transcripción (`src/lib/translit.js`):
