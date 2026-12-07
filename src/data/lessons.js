@@ -155,9 +155,9 @@ const BASE = [
     id: 'reflexive',
     t: { uk: 'Зворотні дієслова: -ся = se', ru: 'Возвратные глаголы: -ся = se', en: 'Reflexive verbs: se' },
     b: {
-      uk: 'Українське -ся в іспанській — це se. В інфінітиві воно пишеться разом у кінці: llamarse (називатися), levantarse (вставати), quedarse (залишатися), ducharse (митися в душі). А перед відмінюваним дієсловом стоїть окремим словом: me llamo.\nme llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman.\nMe llamo Olena — дослівно «я називаю себе Оленою».',
-      ru: 'Русское -ся в испанском — это se. В инфинитиве оно пишется слитно в конце: llamarse (называться), levantarse (вставать), quedarse (оставаться), ducharse (принимать душ). А перед спрягаемым глаголом стоит отдельным словом: me llamo.\nme llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman.\nMe llamo Olena — дословно «я называю себя Оленой».',
-      en: 'Reflexive verbs carry se, the Ukrainian and Russian -ся: llamarse (to be called), levantarse (to get up), quedarse (to stay), ducharse (to shower). In the infinitive se is attached to the end; with a conjugated verb it becomes a separate word in front: me llamo.\nme llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman.\nMe llamo Olena — literally “I call myself Olena”.',
+      uk: 'Українське -ся в іспанській — це se. В інфінітиві воно пишеться разом у кінці: llamarse (називатися), levantarse (вставати), quedarse (залишатися), ducharse (митися в душі). А перед відмінюваним дієсловом стоїть окремим словом: me llamo.\nme llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman.\nMe llamo Alyona — дослівно «я називаю себе Альоною».',
+      ru: 'Русское -ся в испанском — это se. В инфинитиве оно пишется слитно в конце: llamarse (называться), levantarse (вставать), quedarse (оставаться), ducharse (принимать душ). А перед спрягаемым глаголом стоит отдельным словом: me llamo.\nme llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman.\nMe llamo Alyona — дословно «я называю себя Алёной».',
+      en: 'Reflexive verbs carry se, the Ukrainian and Russian -ся: llamarse (to be called), levantarse (to get up), quedarse (to stay), ducharse (to shower). In the infinitive se is attached to the end; with a conjugated verb it becomes a separate word in front: me llamo.\nme llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman.\nMe llamo Alyona — literally “I call myself Alyona”.',
     },
     ex: [
       ['¿Cómo te llamas?', 'Як тебе звати?', 'Как тебя зовут?', 'What\'s your name?'],

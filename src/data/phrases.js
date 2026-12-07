@@ -19,7 +19,7 @@ export const SITUATIONS = [
 
 const RAW = {
   basics: `
-Me llamo Olena.|Мене звати Олена.|Меня зовут Олена.|My name is Olena.
+Me llamo Alyona.|Мене звати Альона.|Меня зовут Алёна.|My name is Alyona.
 Soy de Ucrania.|Я з України.|Я из Украины.|I'm from Ukraine.
 Mucho gusto.|Дуже приємно.|Очень приятно.|Nice to meet you.
 ¿Cómo estás?|Як справи?|Как дела?|How are you?

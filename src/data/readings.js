@@ -10,10 +10,10 @@ export const READINGS = [
     },
     "lines": [
       [
-        "Olena es de Ucrania, de Járkov.",
-        "Олена з України, з Харкова.",
-        "Олена из Украины, из Харькова.",
-        "Olena is from Ukraine, from Kharkiv."
+        "Alyona es de Ucrania, de Járkov.",
+        "Альона з України, з Харкова.",
+        "Алёна из Украины, из Харькова.",
+        "Alyona is from Ukraine, from Kharkiv."
       ],
       [
         "Ahora vive en Valencia con sus dos hijos, Maksym y Sofía.",
@@ -52,10 +52,10 @@ export const READINGS = [
         "Sofía looks at the street from the balcony and smiles."
       ],
       [
-        "Olena está cansada, pero también está contenta.",
-        "Олена втомлена, але водночас і рада.",
-        "Олена устала, но в то же время рада.",
-        "Olena is tired, but she is also happy."
+        "Alyona está cansada, pero también está contenta.",
+        "Альона втомлена, але водночас і рада.",
+        "Алёна устала, но в то же время рада.",
+        "Alyona is tired, but she is also happy."
       ],
       [
         "«Esta es nuestra casa ahora», dice.",
@@ -66,10 +66,10 @@ export const READINGS = [
     ],
     "q": [
       {
-        "es": "¿De dónde es Olena?",
-        "uk": "Звідки Олена?",
-        "ru": "Откуда Олена?",
-        "en": "Where is Olena from?",
+        "es": "¿De dónde es Alyona?",
+        "uk": "Звідки Альона?",
+        "ru": "Откуда Алёна?",
+        "en": "Where is Alyona from?",
         "o": [
           "De Valencia.",
           "De Járkov.",
@@ -125,16 +125,16 @@ export const READINGS = [
         "“Hello, I'm Carmen, the neighbour,” she says."
       ],
       [
-        "Olena sonríe: «Encantada, yo soy Olena».",
-        "Олена усміхається: «Дуже приємно, я Олена».",
-        "Олена улыбается: «Очень приятно, я Олена».",
-        "Olena smiles: “Nice to meet you, I'm Olena.”"
+        "Alyona sonríe: «Encantada, yo soy Alyona».",
+        "Альона усміхається: «Дуже приємно, я Альона».",
+        "Алёна улыбается: «Очень приятно, я Алёна».",
+        "Alyona smiles: “Nice to meet you, I'm Alyona.”"
       ],
       [
-        "Olena habla poco español, pero Carmen habla despacio y con paciencia.",
-        "Олена зовсім трохи говорить іспанською, але Кармен говорить повільно й терпляче.",
-        "Олена совсем немного говорит по-испански, но Кармен говорит медленно и терпеливо.",
-        "Olena speaks very little Spanish, but Carmen speaks slowly and patiently."
+        "Alyona habla poco español, pero Carmen habla despacio y con paciencia.",
+        "Альона зовсім трохи говорить іспанською, але Кармен говорить повільно й терпляче.",
+        "Алёна совсем немного говорит по-испански, но Кармен говорит медленно и терпеливо.",
+        "Alyona speaks very little Spanish, but Carmen speaks slowly and patiently."
       ],
       [
         "Maksym come una magdalena y dice: «¡Qué rica!»",
@@ -192,10 +192,10 @@ export const READINGS = [
     },
     "lines": [
       [
-        "Es sábado y Olena va al Mercado Central con Maksym.",
-        "Субота, і Олена йде з Максимом на Центральний ринок.",
-        "Суббота, и Олена идёт с Максимом на Центральный рынок.",
-        "It's Saturday and Olena goes to the Central Market with Maksym."
+        "Es sábado y Alyona va al Mercado Central con Maksym.",
+        "Субота, і Альона йде з Максимом на Центральний ринок.",
+        "Суббота, и Алёна идёт с Максимом на Центральный рынок.",
+        "It's Saturday and Alyona goes to the Central Market with Maksym."
       ],
       [
         "El mercado es muy grande y muy bonito.",
@@ -210,10 +210,10 @@ export const READINGS = [
         "There is fruit, vegetables, fish, meat and cheese."
       ],
       [
-        "«Buenos días, un kilo de tomates, por favor», dice Olena.",
-        "«Добрий день, кілограм помідорів, будь ласка», — каже Олена.",
-        "«Добрый день, килограмм помидоров, пожалуйста», — говорит Олена.",
-        "“Good morning, a kilo of tomatoes, please,” says Olena."
+        "«Buenos días, un kilo de tomates, por favor», dice Alyona.",
+        "«Добрий день, кілограм помідорів, будь ласка», — каже Альона.",
+        "«Добрый день, килограмм помидоров, пожалуйста», — говорит Алёна.",
+        "“Good morning, a kilo of tomatoes, please,” says Alyona."
       ],
       [
         "«¿Algo más?», pregunta la vendedora.",
@@ -222,10 +222,10 @@ export const READINGS = [
         "“Anything else?” asks the stallholder."
       ],
       [
-        "Olena también compra dos kilos de naranjas.",
-        "Олена також купує два кілограми апельсинів.",
-        "Олена также покупает два килограмма апельсинов.",
-        "Olena also buys two kilos of oranges."
+        "Alyona también compra dos kilos de naranjas.",
+        "Альона також купує два кілограми апельсинів.",
+        "Алёна также покупает два килограмма апельсинов.",
+        "Alyona also buys two kilos of oranges."
       ],
       [
         "«Son cinco euros con veinte», dice la vendedora.",
@@ -248,10 +248,10 @@ export const READINGS = [
     ],
     "q": [
       {
-        "es": "¿Qué compra Olena?",
-        "uk": "Що купує Олена?",
-        "ru": "Что покупает Олена?",
-        "en": "What does Olena buy?",
+        "es": "¿Qué compra Alyona?",
+        "uk": "Що купує Альона?",
+        "ru": "Что покупает Алёна?",
+        "en": "What does Alyona buy?",
         "o": [
           "Pescado y queso.",
           "Tomates y naranjas.",
@@ -260,10 +260,10 @@ export const READINGS = [
         "a": 1
       },
       {
-        "es": "¿Cuánto paga Olena?",
-        "uk": "Скільки платить Олена?",
-        "ru": "Сколько платит Олена?",
-        "en": "How much does Olena pay?",
+        "es": "¿Cuánto paga Alyona?",
+        "uk": "Скільки платить Альона?",
+        "ru": "Сколько платит Алёна?",
+        "en": "How much does Alyona pay?",
         "o": [
           "Dos euros.",
           "Veinte euros.",
@@ -325,10 +325,10 @@ export const READINGS = [
         "At break time, Pablo and Maksym play football."
       ],
       [
-        "A las cinco, Olena pregunta: «¿Qué tal el colegio?»",
-        "О п'ятій Олена питає: «Як у школі?»",
-        "В пять часов Олена спрашивает: «Как в школе?»",
-        "At five, Olena asks: “How was school?”"
+        "A las cinco, Alyona pregunta: «¿Qué tal el colegio?»",
+        "О п'ятій Альона питає: «Як у школі?»",
+        "В пять часов Алёна спрашивает: «Как в школе?»",
+        "At five, Alyona asks: “How was school?”"
       ],
       [
         "«¡Bien! Tengo un amigo nuevo», dice Maksym.",
@@ -386,16 +386,16 @@ export const READINGS = [
         "Her throat really hurts and she has a temperature."
       ],
       [
-        "Olena y Sofía van al centro de salud del barrio.",
-        "Олена й Софія йдуть до районної поліклініки (centro de salud).",
-        "Олена и София идут в районную поликлинику (centro de salud).",
-        "Olena and Sofía go to the local health centre."
+        "Alyona y Sofía van al centro de salud del barrio.",
+        "Альона й Софія йдуть до районної поліклініки (centro de salud).",
+        "Алёна и София идут в районную поликлинику (centro de salud).",
+        "Alyona and Sofía go to the local health centre."
       ],
       [
-        "En recepción, Olena da la tarjeta sanitaria de Sofía.",
-        "У реєстратурі Олена подає Софіїну картку медичного страхування (tarjeta sanitaria).",
-        "В регистратуре Олена подаёт карточку медицинского страхования (tarjeta sanitaria) на имя Софии.",
-        "At reception, Olena hands over Sofía's health card."
+        "En recepción, Alyona da la tarjeta sanitaria de Sofía.",
+        "У реєстратурі Альона подає Софіїну картку медичного страхування (tarjeta sanitaria).",
+        "В регистратуре Алёна подаёт карточку медицинского страхования (tarjeta sanitaria) на имя Софии.",
+        "At reception, Alyona hands over Sofía's health card."
       ],
       [
         "La médica mira la garganta de Sofía y dice: «¿Puedes abrir la boca, por favor?».",
@@ -465,10 +465,10 @@ export const READINGS = [
     },
     "lines": [
       [
-        "Olena necesita el padrón: es el registro de su dirección en el ayuntamiento.",
-        "Олені потрібен padrón — це реєстрація її адреси в мерії.",
-        "Олене нужен padrón — это регистрация её адреса в мэрии.",
-        "Olena needs the padrón: it's the registration of her address at the town hall."
+        "Alyona necesita el padrón: es el registro de su dirección en el ayuntamiento.",
+        "Альоні потрібен padrón — це реєстрація її адреси в мерії.",
+        "Алёне нужен padrón — это регистрация её адреса в мэрии.",
+        "Alyona needs the padrón: it's the registration of her address at the town hall."
       ],
       [
         "Sin el padrón, no puede hacer muchos trámites.",
@@ -495,10 +495,10 @@ export const READINGS = [
         "The first free appointment is on Tuesday at half past nine."
       ],
       [
-        "Olena prepara los documentos: el pasaporte y el contrato de alquiler.",
-        "Олена готує документи: паспорт і договір оренди.",
-        "Олена готовит документы: паспорт и договор аренды.",
-        "Olena gets the documents ready: her passport and the rental contract."
+        "Alyona prepara los documentos: el pasaporte y el contrato de alquiler.",
+        "Альона готує документи: паспорт і договір оренди.",
+        "Алёна готовит документы: паспорт и договор аренды.",
+        "Alyona gets the documents ready: her passport and the rental contract."
       ],
       [
         "El martes, la funcionaria del ayuntamiento es muy amable.",
@@ -521,10 +521,10 @@ export const READINGS = [
     ],
     "q": [
       {
-        "es": "¿Qué necesita Olena primero?",
-        "uk": "Що Олені потрібно спочатку?",
-        "ru": "Что Олене нужно сначала?",
-        "en": "What does Olena need first?",
+        "es": "¿Qué necesita Alyona primero?",
+        "uk": "Що Альоні потрібно спочатку?",
+        "ru": "Что Алёне нужно сначала?",
+        "en": "What does Alyona need first?",
         "o": [
           "Un trabajo.",
           "Una cita previa.",
@@ -533,10 +533,10 @@ export const READINGS = [
         "a": 1
       },
       {
-        "es": "¿Qué documentos prepara Olena?",
-        "uk": "Які документи готує Олена?",
-        "ru": "Какие документы готовит Олена?",
-        "en": "Which documents does Olena prepare?",
+        "es": "¿Qué documentos prepara Alyona?",
+        "uk": "Які документи готує Альона?",
+        "ru": "Какие документы готовит Алёна?",
+        "en": "Which documents does Alyona prepare?",
         "o": [
           "El pasaporte y el contrato de alquiler.",
           "Una foto y un libro.",
@@ -556,10 +556,10 @@ export const READINGS = [
     },
     "lines": [
       [
-        "Olena es contable y tiene quince años de experiencia.",
-        "Олена — бухгалтерка, і в неї п'ятнадцять років досвіду.",
-        "Олена — бухгалтер, у неё пятнадцать лет опыта.",
-        "Olena is an accountant with fifteen years' experience."
+        "Alyona es contable y tiene quince años de experiencia.",
+        "Альона — бухгалтерка, і в неї п'ятнадцять років досвіду.",
+        "Алёна — бухгалтер, у неё пятнадцать лет опыта.",
+        "Alyona is an accountant with fifteen years' experience."
       ],
       [
         "Ahora quiere trabajar en Valencia, pero su español todavía no es perfecto.",
@@ -604,10 +604,10 @@ export const READINGS = [
         "The interview is going to be on Thursday at ten."
       ],
       [
-        "Olena está nerviosa, pero también muy contenta.",
-        "Олена хвилюється, але водночас дуже рада.",
-        "Олена волнуется, но в то же время очень рада.",
-        "Olena is nervous, but also very happy."
+        "Alyona está nerviosa, pero también muy contenta.",
+        "Альона хвилюється, але водночас дуже рада.",
+        "Алёна волнуется, но в то же время очень рада.",
+        "Alyona is nervous, but also very happy."
       ],
       [
         "Carmen le dice: «Tranquila, lo vas a hacer muy bien».",
@@ -616,10 +616,10 @@ export const READINGS = [
         "Carmen tells her: “Don't worry, you're going to do really well.”"
       ],
       [
-        "Esta noche, Olena va a practicar las preguntas con Sofía.",
-        "Сьогодні ввечері Олена потренується відповідати на запитання разом із Софією.",
-        "Сегодня вечером Олена потренируется отвечать на вопросы вместе с Софией.",
-        "Tonight Olena is going to practise the questions with Sofía."
+        "Esta noche, Alyona va a practicar las preguntas con Sofía.",
+        "Сьогодні ввечері Альона потренується відповідати на запитання разом із Софією.",
+        "Сегодня вечером Алёна потренируется отвечать на вопросы вместе с Софией.",
+        "Tonight Alyona is going to practise the questions with Sofía."
       ],
       [
         "Maksym quiere ser el jefe en la entrevista de prueba.",
@@ -630,10 +630,10 @@ export const READINGS = [
     ],
     "q": [
       {
-        "es": "¿Cuál es la profesión de Olena?",
-        "uk": "Яка професія в Олени?",
-        "ru": "Какая профессия у Олены?",
-        "en": "What is Olena's job?",
+        "es": "¿Cuál es la profesión de Alyona?",
+        "uk": "Яка професія в Альони?",
+        "ru": "Какая профессия у Алёны?",
+        "en": "What is Alyona's job?",
         "o": [
           "Es profesora.",
           "Es médica.",
@@ -713,10 +713,10 @@ export const READINGS = [
         "“With chorizo, it isn't paella,” she says very seriously, and everyone laughs."
       ],
       [
-        "Olena ha traído varéniki de cereza de postre.",
-        "Олена принесла на десерт вареники з вишнями.",
-        "Олена принесла на десерт вареники с вишней.",
-        "Olena has brought cherry varenyky for dessert."
+        "Alyona ha traído varéniki de cereza de postre.",
+        "Альона принесла на десерт вареники з вишнями.",
+        "Алёна принесла на десерт вареники с вишней.",
+        "Alyona has brought cherry varenyky for dessert."
       ],
       [
         "A Carmen le encantan.",
@@ -725,10 +725,10 @@ export const READINGS = [
         "Carmen loves them."
       ],
       [
-        "«El próximo domingo vamos a cocinar juntas», dice Olena.",
-        "«Наступної неділі ми готуватимемо разом», — каже Олена.",
-        "«В следующее воскресенье мы будем готовить вместе», — говорит Олена.",
-        "“Next Sunday we're going to cook together,” says Olena."
+        "«El próximo domingo vamos a cocinar juntas», dice Alyona.",
+        "«Наступної неділі ми готуватимемо разом», — каже Альона.",
+        "«В следующее воскресенье мы будем готовить вместе», — говорит Алёна.",
+        "“Next Sunday we're going to cook together,” says Alyona."
       ],
       [
         "Ha sido un domingo perfecto.",
@@ -751,10 +751,10 @@ export const READINGS = [
         "a": 2
       },
       {
-        "es": "¿Qué ha traído Olena de postre?",
-        "uk": "Що Олена принесла на десерт?",
-        "ru": "Что Олена принесла на десерт?",
-        "en": "What has Olena brought for dessert?",
+        "es": "¿Qué ha traído Alyona de postre?",
+        "uk": "Що Альона принесла на десерт?",
+        "ru": "Что Алёна принесла на десерт?",
+        "en": "What has Alyona brought for dessert?",
         "o": [
           "Varéniki de cereza.",
           "Una tarta de chocolate.",
@@ -774,10 +774,10 @@ export const READINGS = [
     },
     "lines": [
       [
-        "Dos veces por semana, Olena va a clases de español gratuitas.",
-        "Двічі на тиждень Олена ходить на безкоштовні уроки іспанської.",
-        "Два раза в неделю Олена ходит на бесплатные уроки испанского.",
-        "Twice a week, Olena goes to free Spanish classes."
+        "Dos veces por semana, Alyona va a clases de español gratuitas.",
+        "Двічі на тиждень Альона ходить на безкоштовні уроки іспанської.",
+        "Два раза в неделю Алёна ходит на бесплатные уроки испанского.",
+        "Twice a week, Alyona goes to free Spanish classes."
       ],
       [
         "Las clases son en un centro del barrio, los martes y los jueves por la mañana.",
@@ -798,10 +798,10 @@ export const READINGS = [
         "In the group there are people from many countries: Morocco, Colombia, Syria and Ukraine."
       ],
       [
-        "Olena se sienta al lado de Fátima, una mujer marroquí con tres hijos.",
-        "Олена сидить поруч із Фатімою — марокканкою, у якої троє дітей.",
-        "Олена сидит рядом с Фатимой — марокканкой, у которой трое детей.",
-        "Olena sits next to Fátima, a Moroccan woman with three children."
+        "Alyona se sienta al lado de Fátima, una mujer marroquí con tres hijos.",
+        "Альона сидить поруч із Фатімою — марокканкою, у якої троє дітей.",
+        "Алёна сидит рядом с Фатимой — марокканкой, у которой трое детей.",
+        "Alyona sits next to Fátima, a Moroccan woman with three children."
       ],
       [
         "También ha conocido a Andrés, un señor colombiano muy divertido.",
@@ -840,10 +840,10 @@ export const READINGS = [
         "On Saturday, Fátima is going to cook couscous for everyone."
       ],
       [
-        "Olena ya no se siente sola en Valencia.",
-        "Олена вже не почувається самотньою у Валенсії.",
-        "Олена больше не чувствует себя одинокой в Валенсии.",
-        "Olena doesn't feel lonely in Valencia any more."
+        "Alyona ya no se siente sola en Valencia.",
+        "Альона вже не почувається самотньою у Валенсії.",
+        "Алёна больше не чувствует себя одинокой в Валенсии.",
+        "Alyona doesn't feel lonely in Valencia any more."
       ]
     ],
     "q": [
@@ -937,10 +937,10 @@ export const READINGS = [
         "Maksym has already written his letter: he wants a ball and a book about dinosaurs."
       ],
       [
-        "En Nochebuena, Olena va a preparar platos ucranianos, como la kutiá.",
-        "На Святвечір Олена приготує українські страви, наприклад кутю.",
-        "В сочельник Олена приготовит украинские блюда, например кутью.",
-        "On Christmas Eve, Olena is going to make Ukrainian dishes, such as kutia."
+        "En Nochebuena, Alyona va a preparar platos ucranianos, como la kutiá.",
+        "На Святвечір Альона приготує українські страви, наприклад кутю.",
+        "В сочельник Алёна приготовит украинские блюда, например кутью.",
+        "On Christmas Eve, Alyona is going to make Ukrainian dishes, such as kutia."
       ],
       [
         "Carmen va a venir a cenar y va a traer turrón.",
@@ -992,10 +992,10 @@ export const READINGS = [
     },
     "lines": [
       [
-        "El lunes, Olena empezó a trabajar en la empresa de transporte.",
-        "У понеділок Олена почала працювати в транспортній компанії.",
-        "В понедельник Олена начала работать в транспортной компании.",
-        "On Monday, Olena started work at the transport company."
+        "El lunes, Alyona empezó a trabajar en la empresa de transporte.",
+        "У понеділок Альона почала працювати в транспортній компанії.",
+        "В понедельник Алёна начала работать в транспортной компании.",
+        "On Monday, Alyona started work at the transport company."
       ],
       [
         "Se levantó muy temprano y tomó el autobús de las ocho.",
@@ -1016,10 +1016,10 @@ export const READINGS = [
         "A colleague, Javi, explained the invoicing software to her."
       ],
       [
-        "Olena entendió casi todo, porque los números son iguales en todos los idiomas.",
-        "Олена зрозуміла майже все, бо цифри однакові в усіх мовах.",
-        "Олена поняла почти всё, потому что цифры одинаковые во всех языках.",
-        "Olena understood almost everything, because numbers are the same in every language."
+        "Alyona entendió casi todo, porque los números son iguales en todos los idiomas.",
+        "Альона зрозуміла майже все, бо цифри однакові в усіх мовах.",
+        "Алёна поняла почти всё, потому что цифры одинаковые во всех языках.",
+        "Alyona understood almost everything, because numbers are the same in every language."
       ],
       [
         "A las once, todos fueron a desayunar al bar de enfrente.",
@@ -1028,22 +1028,22 @@ export const READINGS = [
         "At eleven, everyone went for breakfast at the bar opposite."
       ],
       [
-        "Olena pidió un café con leche y una tostada con tomate.",
-        "Олена замовила каву з молоком і тост із помідором.",
-        "Олена заказала кофе с молоком и тост с помидором.",
-        "Olena ordered a white coffee and toast with tomato."
+        "Alyona pidió un café con leche y una tostada con tomate.",
+        "Альона замовила каву з молоком і тост із помідором.",
+        "Алёна заказала кофе с молоком и тост с помидором.",
+        "Alyona ordered a white coffee and toast with tomato."
       ],
       [
-        "Al final del día, Isabel le dijo: «Muy bien, Olena, buen trabajo».",
-        "Наприкінці дня Ісабель сказала їй: «Дуже добре, Олено, гарна робота».",
-        "В конце дня Исабель сказала ей: «Очень хорошо, Олена, хорошая работа».",
-        "At the end of the day, Isabel said to her: “Very good, Olena, good work.”"
+        "Al final del día, Isabel le dijo: «Muy bien, Alyona, buen trabajo».",
+        "Наприкінці дня Ісабель сказала їй: «Дуже добре, Альоно, гарна робота».",
+        "В конце дня Исабель сказала ей: «Очень хорошо, Алёна, хорошая работа».",
+        "At the end of the day, Isabel said to her: “Very good, Alyona, good work.”"
       ],
       [
-        "Olena volvió a casa a las cinco, cansada pero feliz.",
-        "Олена повернулася додому о п'ятій, утомлена, але щаслива.",
-        "Олена вернулась домой в пять, уставшая, но счастливая.",
-        "Olena got home at five, tired but happy."
+        "Alyona volvió a casa a las cinco, cansada pero feliz.",
+        "Альона повернулася додому о п'ятій, утомлена, але щаслива.",
+        "Алёна вернулась домой в пять, уставшая, но счастливая.",
+        "Alyona got home at five, tired but happy."
       ],
       [
         "Maksym y Sofía le prepararon la cena.",
@@ -1052,10 +1052,10 @@ export const READINGS = [
         "Maksym and Sofía made dinner for her."
       ],
       [
-        "Esa noche, Olena llamó a su madre a Ucrania y le contó todo.",
-        "Того вечора Олена подзвонила мамі в Україну й усе їй розповіла.",
-        "В тот вечер Олена позвонила маме в Украину и всё ей рассказала.",
-        "That evening, Olena phoned her mother in Ukraine and told her everything."
+        "Esa noche, Alyona llamó a su madre a Ucrania y le contó todo.",
+        "Того вечора Альона подзвонила мамі в Україну й усе їй розповіла.",
+        "В тот вечер Алёна позвонила маме в Украину и всё ей рассказала.",
+        "That evening, Alyona phoned her mother in Ukraine and told her everything."
       ],
       [
         "Su madre le dijo: «Estoy muy orgullosa de ti».",
@@ -1066,10 +1066,10 @@ export const READINGS = [
     ],
     "q": [
       {
-        "es": "¿A qué hora volvió Olena a casa?",
-        "uk": "О котрій Олена повернулася додому?",
-        "ru": "Во сколько Олена вернулась домой?",
-        "en": "What time did Olena get home?",
+        "es": "¿A qué hora volvió Alyona a casa?",
+        "uk": "О котрій Альона повернулася додому?",
+        "ru": "Во сколько Алёна вернулась домой?",
+        "en": "What time did Alyona get home?",
         "o": [
           "A las cinco.",
           "A las once.",
@@ -1078,10 +1078,10 @@ export const READINGS = [
         "a": 0
       },
       {
-        "es": "¿Qué pidió Olena en el bar?",
-        "uk": "Що Олена замовила в барі?",
-        "ru": "Что Олена заказала в баре?",
-        "en": "What did Olena order at the bar?",
+        "es": "¿Qué pidió Alyona en el bar?",
+        "uk": "Що Альона замовила в барі?",
+        "ru": "Что Алёна заказала в баре?",
+        "en": "What did Alyona order at the bar?",
         "o": [
           "Una paella.",
           "Un café con leche y una tostada.",
@@ -1113,10 +1113,10 @@ export const READINGS = [
         "At first, everything was new and difficult."
       ],
       [
-        "Olena no entendía a nadie en las tiendas y tenía miedo de hablar por teléfono.",
-        "Олена нікого не розуміла в магазинах і боялася розмовляти телефоном.",
-        "Олена никого не понимала в магазинах и боялась говорить по телефону.",
-        "Olena didn't understand anyone in the shops and was afraid to talk on the phone."
+        "Alyona no entendía a nadie en las tiendas y tenía miedo de hablar por teléfono.",
+        "Альона нікого не розуміла в магазинах і боялася розмовляти телефоном.",
+        "Алёна никого не понимала в магазинах и боялась говорить по телефону.",
+        "Alyona didn't understand anyone in the shops and was afraid to talk on the phone."
       ],
       [
         "Maksym no quería ir al colegio, y Sofía echaba de menos a sus amigas.",
@@ -1131,10 +1131,10 @@ export const READINGS = [
         "But little by little, life changed."
       ],
       [
-        "Olena encontró trabajo y aprobó el examen de español A2.",
-        "Олена знайшла роботу й склала іспит з іспанської на рівень A2.",
-        "Олена нашла работу и сдала экзамен по испанскому на уровень A2.",
-        "Olena found a job and passed the A2 Spanish exam."
+        "Alyona encontró trabajo y aprobó el examen de español A2.",
+        "Альона знайшла роботу й склала іспит з іспанської на рівень A2.",
+        "Алёна нашла работу и сдала экзамен по испанскому на уровень A2.",
+        "Alyona found a job and passed the A2 Spanish exam."
       ],
       [
         "Maksym ahora habla español mejor que su madre.",
@@ -1167,10 +1167,10 @@ export const READINGS = [
         "Now Carmen isn't just a neighbour: she's part of the family."
       ],
       [
-        "Olena miró a sus hijos y a Carmen, y pensó: «Aquí también estamos en casa».",
-        "Олена подивилася на своїх дітей і на Кармен і подумала: «Тут ми теж удома».",
-        "Олена посмотрела на своих детей и на Кармен и подумала: «Здесь мы тоже дома».",
-        "Olena looked at her children and at Carmen and thought: “We're at home here too.”"
+        "Alyona miró a sus hijos y a Carmen, y pensó: «Aquí también estamos en casa».",
+        "Альона подивилася на своїх дітей і на Кармен і подумала: «Тут ми теж удома».",
+        "Алёна посмотрела на своих детей и на Кармен и подумала: «Здесь мы тоже дома».",
+        "Alyona looked at her children and at Carmen and thought: “We're at home here too.”"
       ]
     ],
     "q": [

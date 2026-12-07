@@ -16,7 +16,7 @@ const BASE = [
       { opts: [
         ['Quiero pedir cita con el médico.', 'Я хочу записатися до лікаря.', 'Я хочу записаться к врачу.', 'I\'d like to book an appointment with the doctor.'],
         ['Quiero un café con leche.', 'Я хочу каву з молоком.', 'Я хочу кофе с молоком.', 'I\'d like a white coffee.'],
-        ['Me llamo Olena y tengo dos hijos.', 'Мене звати Олена, і в мене двоє дітей.', 'Меня зовут Олена, и у меня двое детей.', 'My name is Olena and I have two children.'],
+        ['Me llamo Alyona y tengo dos hijos.', 'Мене звати Альона, і в мене двоє дітей.', 'Меня зовут Алёна, и у меня двое детей.', 'My name is Alyona and I have two children.'],
       ], a: 0 },
       ['¿Tiene tarjeta sanitaria?', 'У Вас є картка медичного страхування (tarjeta sanitaria)?', 'У вас есть карточка медицинского страхования (tarjeta sanitaria)?', 'Do you have a health card?'],
       { opts: [
@@ -87,7 +87,7 @@ const BASE = [
       ['Hola, siéntese, por favor. ¿Cómo se llama?', 'Добрий день, сідайте, будь ласка. Як Вас звати?', 'Здравствуйте, садитесь, пожалуйста. Как вас зовут?', 'Hello, please sit down. What\'s your name?'],
       { opts: [
         ['Tengo cuarenta años.', 'Мені сорок років.', 'Мне сорок лет.', 'I\'m forty.'],
-        ['Me llamo Olena Kovalenko.', 'Мене звати Олена Коваленко.', 'Меня зовут Олена Коваленко.', 'My name is Olena Kovalenko.'],
+        ['Me llamo Alyona Kovalenko.', 'Мене звати Альона Коваленко.', 'Меня зовут Алёна Коваленко.', 'My name is Alyona Kovalenko.'],
         ['Estoy muy cansada.', 'Я дуже втомилася.', 'Я очень устала.', 'I\'m very tired.'],
       ], a: 1 },
       ['¿De dónde es usted?', 'Звідки Ви?', 'Откуда вы?', 'Where are you from?'],

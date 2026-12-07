@@ -516,10 +516,10 @@ export const MORE_DIALOGUES = [
     "ai": "You are Antonio, a landlord in Spain. Your tenant, the learner, calls because the boiler (caldera) has broken and there is no hot water or heating. Ask since when and what exactly happens, arrange a time for a technician to come, and reassure them that you will pay for the repair.",
     "lines": [
       [
-        "Hola, Olena. ¿Qué tal? ¿Pasa algo?",
-        "Добрий день, Олено. Як справи? Щось сталося?",
-        "Здравствуйте, Олена. Как дела? Что-то случилось?",
-        "Hello, Olena. How are you? Is something wrong?"
+        "Hola, Alyona. ¿Qué tal? ¿Pasa algo?",
+        "Добрий день, Альоно. Як справи? Щось сталося?",
+        "Здравствуйте, Алёна. Как дела? Что-то случилось?",
+        "Hello, Alyona. How are you? Is something wrong?"
       ],
       {
         "opts": [
@@ -536,10 +536,10 @@ export const MORE_DIALOGUES = [
             "Hello. A table for two, please."
           ],
           [
-            "Hola. Me llamo Olena y soy de Ucrania.",
-            "Добрий день. Мене звати Олена, я з України.",
-            "Здравствуйте. Меня зовут Олена, я из Украины.",
-            "Hello. My name is Olena and I'm from Ukraine."
+            "Hola. Me llamo Alyona y soy de Ucrania.",
+            "Добрий день. Мене звати Альона, я з України.",
+            "Здравствуйте. Меня зовут Алёна, я из Украины.",
+            "Hello. My name is Alyona and I'm from Ukraine."
           ]
         ],
         "a": 0
@@ -996,10 +996,10 @@ export const MORE_DIALOGUES = [
       {
         "opts": [
           [
-            "Sí, soy Olena. Encantada.",
-            "Так, я Олена. Дуже приємно.",
-            "Да, я Олена. Очень приятно.",
-            "Yes, I'm Olena. Nice to meet you."
+            "Sí, soy Alyona. Encantada.",
+            "Так, я Альона. Дуже приємно.",
+            "Да, я Алёна. Очень приятно.",
+            "Yes, I'm Alyona. Nice to meet you."
           ],
           [
             "Sí, a las tres de la tarde.",
