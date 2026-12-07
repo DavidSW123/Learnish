@@ -280,6 +280,10 @@ th{font-size:14px;color:var(--muted);font-weight:600}
   .lessonsel{display:block}
 }
 @media (max-width:600px){
+  .ex tr{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+  .ex td{border:0;padding:2px 6px}
+  .ex td:last-child{grid-column:2;color:var(--muted)}
+
   .route{grid-template-columns:minmax(0,1fr);gap:18px}
   .flash{min-height:340px}
   .grades button{min-height:58px;font-size:15px}

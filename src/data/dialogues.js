@@ -1,9 +1,11 @@
+import { MORE_DIALOGUES } from './dialogues_more.js';
+
 // Role-play dialogues. NPC lines: [es, uk, ru, en].
 // Learner turns: { opts: [[es, uk, ru, en], ...], a: index of the fitting reply }.
 // Wrong options are real, useful sentences that do not fit the moment; their translation explains why.
 // ai: the scene as briefed to the AI conversation partner (English, for the model).
 
-export const DIALOGUES = [
+const BASE = [
   {
     id: 'doctor',
     t: { uk: 'Запис до лікаря', ru: 'Запись к врачу', en: 'Booking a doctor' },
@@ -215,6 +217,8 @@ export const DIALOGUES = [
     ],
   },
 ];
+
+export const DIALOGUES = [...BASE, ...MORE_DIALOGUES];
 
 export const FREE_CHAT = {
   id: 'free',

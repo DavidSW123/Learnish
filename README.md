@@ -16,12 +16,13 @@ La app explota esas ventajas y se centra en lo que esa persona necesita primero:
 
 | Sección | Contenido |
 |---|---|
-| **Hoy** | Tarjetas con repetición espaciada (variante de SM-2): 236 palabras por orden de utilidad y 60 frases de supervivencia. Al principio la tarjeta va de español a traducción; cuando una palabra se ha acertado dos veces, se invierte y hay que decirla en español. Se puede contestar en voz alta: la app transcribe y marca en verde o rojo cada palabra. |
-| **Práctica** | Rondas de 10 preguntas en 7 modos: significado, palabra española, comprensión auditiva, escritura, **ordenar una frase** con fichas, **pronunciación** (escuchar y repetir con puntuación por palabra) y conjugación del presente (43 verbos, 21 irregulares). |
-| **Diálogos** | 6 situaciones reales (centro de salud, padrón, entrevista de trabajo, supermercado, farmacia, alquiler de piso) en formato chat. El alumno elige o **dice en voz alta** la respuesta que encaja; si falla, ve la traducción de lo que dijo y por qué no encaja. |
+| **Hoy** | Tarjetas con repetición espaciada (variante de SM-2): 1.115 palabras por orden de utilidad y 205 frases de supervivencia en 15 situaciones. Al principio la tarjeta va de español a traducción; cuando una palabra se ha acertado dos veces, se invierte y hay que decirla en español. Se puede contestar en voz alta: la app transcribe y marca en verde o rojo cada palabra. |
+| **Práctica** | Rondas de 10 preguntas en 7 modos: significado, palabra española, comprensión auditiva, escritura, **ordenar una frase** con fichas, **pronunciación** (escuchar y repetir con puntuación por palabra) y conjugación de 43 verbos en 6 tiempos (presente, indefinido, imperfecto, perfecto, futuro y condicional). |
+| **Diálogos** | 16 situaciones reales (centro de salud, padrón, entrevista de trabajo, supermercado, farmacia, alquiler, banco, oficina de empleo, tutoría del colegio, avería, restaurante, Renfe, vecina, denuncia, tienda de móviles, resultados médicos) en formato chat. El alumno elige o **dice en voz alta** la respuesta que encaja; si falla, ve la traducción de lo que dijo y por qué no encaja. |
 | **Conversación con IA** | En las mismas situaciones, más una charla libre: la IA (Claude) hace de recepcionista, farmacéutica, jefe o vecino, habla a nivel A1, A2 o B1, **corrige cada frase con una explicación en el idioma del alumno** y propone dos respuestas posibles. Si el alumno escribe en ucraniano o ruso, le enseña cómo se dice en español. |
-| **Gramática** | 13 lecciones cortas escritas por contraste con el ucraniano, el ruso y el inglés, con tablas de conjugación, ejemplos con audio y una pregunta de comprobación. |
-| **Frases** | 8 situaciones (incluidas las emergencias, con el 112) y buscador en los cuatro idiomas. |
+| **Lecturas** | 12 textos graduados (A1 y A2) sobre una familia ucraniana en Valencia: audio por frase o completo, traducción al tocar cada frase y dos preguntas de comprensión. |
+| **Gramática** | 23 lecciones cortas escritas por contraste con el ucraniano, el ruso y el inglés, con tablas de conjugación, ejemplos con audio y una pregunta de comprobación. |
+| **Frases** | 15 situaciones (incluidas las emergencias, con el 112) y buscador en los cuatro idiomas. |
 | **Cómo aprender** | Plan de 12 semanas y reglas de estudio; marca en qué tramo va el alumno según las tarjetas vistas. |
 
 Además: interfaz en ucraniano, ruso o inglés; pronunciación en cirílico (ucraniano o ruso) con la sílaba tónica marcada; audio con voz española; progreso, racha y calendario de 4 semanas; progreso sincronizado con la cuenta cuando la página se abre en Claude, y copia de seguridad con un código.

@@ -222,6 +222,7 @@ import { CLAUDE_URL } from './config.js';
     const cells = days.map((d) => { const n = S.log[d] || 0; const a = n ? 25 + Math.round(75 * n / max) : 0;
       return `<i class="${d === today ? 't' : ''}" title="${d}: ${n}" style="${n ? `background:color-mix(in srgb,var(--blue) ${a}%,var(--line))` : ''}"></i>`; }).join('');
     const dlgDone = DIALOGUES.filter((d) => S.dlg?.[d.id]).length;
+    const readDone = READINGS.filter((r) => S.read?.[r.id]).length;
     return `<div class="panel ringrow">
         <svg class="ring" viewBox="0 0 112 112" role="img" aria-label="${esc(tr('doneToday'))}: ${done}">
           <circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--line)" stroke-width="12"/>
@@ -233,7 +234,7 @@ import { CLAUDE_URL } from './config.js';
         <div class="legend"><span><i class="dot" style="background:var(--green)"></i>${esc(tr('mastered'))} <b>${mastered}</b></span>
         <span><i class="dot" style="background:var(--blue)"></i>${esc(tr('learning'))} <b>${learning}</b></span>
         <span class="muted">${ALL.length} ${esc(tr('ofWords'))}</span></div>
-        <div class="legend"><span>${esc(tr('dialogues'))} <b>${dlgDone} / ${DIALOGUES.length}</b></span><span>${esc(tr('lessons'))} <b>${S.done.length} / ${LESSONS.length}</b></span></div></div>
+        <div class="legend"><span>${esc(tr('dialogues'))} <b>${dlgDone} / ${DIALOGUES.length}</b></span><span>${esc(tr('lessons'))} <b>${S.done.length} / ${LESSONS.length}</b></span><span>${esc(tr('reading'))} <b>${readDone} / ${READINGS.length}</b></span></div></div>
       <div class="panel"><h3>${esc(tr('last4'))}</h3><div class="cal">${cells}</div></div>`;
   }
 
@@ -658,7 +659,7 @@ import { CLAUDE_URL } from './config.js';
   // ---------- plan ----------
   function renderPlan() {
     const n = Object.keys(S.cards).length;
-    const here = n < 150 ? 0 : n < WORDS.length ? 1 : 2;
+    const here = n < 150 ? 0 : n < 500 ? 1 : 2;
     const stops = PLAN.steps.map((s, i) => `<div class="stop${i <= here ? ' on' : ''}${i === here ? ' here' : ''}"><span class="pin"></span><div class="line"></div>
       <h3>${esc(pick(s.when, L()))}</h3><p>${esc(pick(s.what, L()))}</p></div>`).join('');
     $('v-plan').innerHTML = `<h2>${esc(tr('planTitle'))}</h2><p class="muted" style="max-width:62ch">${esc(tr('planLead'))}</p>

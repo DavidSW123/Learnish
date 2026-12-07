@@ -77,3 +77,27 @@ test('every dialogue alternates speaker lines and learner turns with a valid ans
     });
   }
 });
+
+test('every reading has translated lines and two answerable questions', async () => {
+  const { READINGS } = await import('../src/data/readings.js');
+  assert.ok(READINGS.length >= 12);
+  assert.equal(new Set(READINGS.map((r) => r.id)).size, READINGS.length);
+  for (const r of READINGS) {
+    assert.match(r.level, /^A[12]/);
+    for (const k of ['uk', 'ru', 'en']) assert.ok(r.t[k], `${r.id} title ${k}`);
+    for (const l of r.lines) assert.ok(l.length === 4 && l.every((x) => x.trim()), `${r.id}: ${l[0]}`);
+    assert.equal(r.q.length, 2);
+    for (const q of r.q) {
+      for (const k of ['es', 'uk', 'ru', 'en']) assert.ok(q[k], `${r.id} question ${k}`);
+      assert.equal(q.o.length, 3);
+      assert.ok(q.a >= 0 && q.a < 3);
+    }
+  }
+});
+
+test('every lesson table uses a known tense', async () => {
+  const { LESSONS } = await import('../src/data/lessons.js');
+  const { TENSES } = await import('../src/lib/conjugate.js');
+  assert.ok(LESSONS.length >= 23);
+  for (const l of LESSONS) if (l.tense) assert.ok(TENSES.includes(l.tense), l.id);
+});

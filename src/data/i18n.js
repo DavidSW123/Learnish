@@ -146,15 +146,15 @@ export const PLAN = {
   steps: [
     {
       when: ['Тижні 1–2', 'Недели 1–2', 'Weeks 1–2'],
-      what: ['Вимова, 150 перших слів, фрази «Знайомство» і «Магазин». Уроки: вимова, схожі слова, рід, теперішній час, ser / estar.', 'Произношение, 150 первых слов, фразы «Знакомство» и «Магазин». Уроки: произношение, похожие слова, род, настоящее время, ser / estar.', 'Pronunciation, the first 150 words, Basics and Shops phrases. Lessons: sounds, cognates, gender, present tense, ser / estar.'],
+      what: ['Вимова і перші 150 слів (10 нових карток на день). Фрази «Знайомство» й «Магазин». Уроки: вимова, схожі слова, рід, теперішній час, ser / estar. Перші читання рівня A1.', 'Произношение и первые 150 слов (10 новых карточек в день). Фразы «Знакомство» и «Магазин». Уроки: произношение, похожие слова, род, настоящее время, ser / estar. Первые чтения уровня A1.', 'Pronunciation and the first 150 words (10 new cards a day). Basics and Shops phrases. Lessons: sounds, cognates, gender, present tense, ser / estar. First A1 readings.'],
     },
     {
       when: ['Тижні 3–6', 'Недели 3–6', 'Weeks 3–6'],
-      what: ['Усі слова з карток, фрази для лікаря, документів і роботи. Уроки: tener, неправильні дієслова, gustar, зворотні дієслова, заперечення. Почніть слухати повільні подкасти іспанською.', 'Все слова из карточек, фразы для врача, документов и работы. Уроки: tener, неправильные глаголы, gustar, возвратные глаголы, отрицание. Начните слушать медленные подкасты на испанском.', 'All card words; doctor, paperwork and work phrases. Lessons: tener, irregular verbs, gustar, reflexives, negatives. Start listening to slow Spanish podcasts.'],
+      what: ['До 500 слів (15 нових карток на день). Фрази для лікаря, документів, банку, житла й роботи. Усі діалоги з варіантами. Уроки: tener, неправильні дієслова, gustar, години й дати, прикметники, займенники. Усі читання A1.', 'До 500 слов (15 новых карточек в день). Фразы для врача, документов, банка, жилья и работы. Все диалоги с вариантами. Уроки: tener, неправильные глаголы, gustar, время и даты, прилагательные, местоимения. Все чтения A1.', 'Up to 500 words (15 new cards a day). Phrases for the doctor, paperwork, the bank, housing and work. All the dialogues with choices. Lessons: tener, irregular verbs, gustar, time and dates, adjectives, pronouns. All A1 readings.'],
     },
     {
       when: ['Тижні 7–12', 'Недели 7–12', 'Weeks 7–12'],
-      what: ['Майбутній і минулі часи. Серіали з іспанськими субтитрами, одна розмова з носієм щотижня (intercambio: ви допомагаєте з українською чи англійською, вам — з іспанською).', 'Будущее и прошедшие времена. Сериалы с испанскими субтитрами, один разговор с носителем в неделю (intercambio: вы помогаете с украинским или английским, вам — с испанским).', 'Future and past tenses. Series with Spanish subtitles and one conversation a week with a native speaker (an intercambio: you help with Ukrainian or English, they help with Spanish).'],
+      what: ['До 1000 слів. Минулі часи, ввічливі прохання, наказовий спосіб. Читання A2. Розмова з AI щодня, серіали з іспанськими субтитрами й одна розмова з носієм щотижня (intercambio).', 'До 1000 слов. Прошедшие времена, вежливые просьбы, повелительное наклонение. Чтения A2. Разговор с AI каждый день, сериалы с испанскими субтитрами и один разговор с носителем в неделю (intercambio).', 'Up to 1,000 words. Past tenses, polite requests, the imperative. A2 readings. Talk with the AI every day, watch series with Spanish subtitles, and have one conversation a week with a native speaker (an intercambio).'],
     },
   ],
   rules: [

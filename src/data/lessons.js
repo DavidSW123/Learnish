@@ -1,7 +1,9 @@
+import { MORE_LESSONS } from './lessons_more.js';
+
 // Short grammar lessons built on what a Ukrainian/Russian/English speaker already knows.
 // b: paragraphs separated by \n; ex: [es, uk, ru, en]; conj: verbs shown as a present-tense table.
 
-export const LESSONS = [
+const BASE = [
   {
     id: 'sounds',
     t: { uk: 'Вимова: читаємо, як написано', ru: 'Произношение: читаем, как написано', en: 'Pronunciation: read it as written' },
@@ -210,3 +212,5 @@ export const LESSONS = [
     check: { q: { uk: 'Вчора я купила хліб. → Ayer ___ pan.', ru: 'Вчера я купила хлеб. → Ayer ___ pan.', en: 'Yesterday I bought bread. → Ayer ___ pan.' }, o: ['compraba', 'compré', 'compro'], a: 1 },
   },
 ];
+
+export const LESSONS = [...BASE, ...MORE_LESSONS];
