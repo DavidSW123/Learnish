@@ -149,3 +149,36 @@ export function translit(text, lang = 'uk') {
   const L = lang === 'ru' ? 'ru' : 'uk';
   return text.replace(/[¿¡]/g, '').replace(/[a-záéíóúüñ]+/gi, (w) => word(w, L));
 }
+
+// Splits one Spanish word into syllables: ma-ña-na, gra-cias, ins-ti-tu-to, gui-ta-rra.
+const INSEPARABLE = new Set(['pr', 'br', 'tr', 'dr', 'cr', 'gr', 'fr', 'pl', 'bl', 'cl', 'gl', 'fl']);
+export function syllables(word) {
+  const w = word.toLowerCase();
+  const ns = nuclei(w);
+  if (ns.length < 2) return [word];
+  const cuts = [];
+  for (let k = 0; k < ns.length - 1; k++) {
+    const from = ns[k][ns[k].length - 1] + 1;
+    const to = ns[k + 1][0];
+    // consonant units between the two nuclei; ch, ll, rr count as one, as does qu/gu with a silent u
+    const units = [];
+    for (let i = from; i < to; i++) {
+      const two = w.slice(i, i + 2);
+      if ((two === 'ch' || two === 'll' || two === 'rr' || two === 'qu' || two === 'gu') && i + 1 < to) { units.push({ at: i, s: two }); i++; }
+      else units.push({ at: i, s: w[i] });
+    }
+    const n = units.length;
+    const pair = n >= 2 ? units[n - 2].s + units[n - 1].s : '';
+    let keepNext; // how many units start the next syllable
+    if (n === 0) keepNext = 0;
+    else if (n === 1) keepNext = 1;
+    else if (n === 2) keepNext = INSEPARABLE.has(pair) ? 2 : 1;
+    else keepNext = INSEPARABLE.has(pair) ? 2 : 1;
+    cuts.push(n === 0 ? to : units[n - keepNext].at);
+  }
+  const out = [];
+  let start = 0;
+  for (const c of cuts) { out.push(word.slice(start, c)); start = c; }
+  out.push(word.slice(start));
+  return out;
+}

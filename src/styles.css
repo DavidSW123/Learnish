@@ -200,10 +200,36 @@ h3{font-size:17px;margin:0 0 8px}
 .aiform textarea{font-size:17px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);resize:vertical;min-height:64px}
 .aiform .row{justify-content:flex-end}
 .btn svg{width:20px;height:20px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:20;max-width:min(560px,calc(100% - 32px));line-height:1.45}
+.toast{position:fixed;left:16px;right:16px;bottom:20px;margin:0 auto;width:fit-content;max-width:560px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:20;line-height:1.45;cursor:pointer}
 
 .note.aink{font-weight:500;background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
 .aink a{color:var(--blueInk);font-weight:700}
+
+/* Pronunciation carousel */
+.pronhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.pstats{background:var(--surface);border-radius:18px;padding:12px 18px;display:grid;text-align:center;min-width:140px}
+.pstats b{font:700 30px/1 var(--display);color:var(--green)}
+.pstats span{font-size:14px;color:var(--muted)}
+.ptools select{font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);min-height:46px}
+.pstage{max-width:760px}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;outline-offset:4px}
+.carousel::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:4px}
+.pinner{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.okmark.big{position:absolute;top:14px;right:18px;font-size:24px;font-weight:700}
+.syls{font-size:clamp(20px,3.4vw,26px);font-weight:600;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}
+.syls i{font-style:normal;color:var(--line);padding:0 3px}
+.syls .syl.on{color:#0b2a55;background:var(--yellow);border-radius:8px;padding:0 6px}
+.syls .gap{width:16px}
+.ptr{font-size:clamp(22px,3.6vw,30px);color:var(--ink);letter-spacing:.01em}
+.ptr u{text-decoration:none;color:var(--red);font-weight:700}
+.pinner > .mean{color:var(--muted);font-size:17px}
+.tips{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:560px}
+.tips li{background:color-mix(in srgb,var(--blue) 9%,var(--surface));border-radius:12px;padding:8px 12px;font-size:15px;text-align:left}
+.pbtns{justify-content:center}
+.pinner .feedback{width:100%}
+.pnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.pcount{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
 
 /* Reading */
 .lvhead{font:700 18px/1.2 var(--display);margin:26px 0 0}
@@ -280,6 +306,14 @@ th{font-size:14px;color:var(--muted);font-weight:600}
   .lessonsel{display:block}
 }
 @media (max-width:600px){
+  .pronhead{flex-wrap:nowrap;align-items:center}
+  .pronhead .lead{display:none}
+  .pronhead h2{margin:0}
+  .pstats{min-width:0;padding:8px 12px}
+  .pstats b{font-size:22px}
+  .pstats span{font-size:13px}
+  .pinner{min-height:360px}
+
   .ex tr{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
   .ex td{border:0;padding:2px 6px}
   .ex td:last-child{grid-column:2;color:var(--muted)}

@@ -64,7 +64,7 @@ export function createSpeech({ rate = () => 0.9, onChange = () => {}, onIssue = 
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = esVoice?.lang?.replace('_', '-') || 'es-ES';
       if (esVoice) u.voice = esVoice;
-      u.rate = rate();
+      u.rate = rateNow();
       u.volume = 1;
       let started = false;
       u.onstart = () => { started = true; };
@@ -83,7 +83,7 @@ export function createSpeech({ rate = () => 0.9, onChange = () => {}, onIssue = 
   }
 
   function speakHost(clean, onFail) {
-    tts.speak(clean, { language: 'es', rate: Math.max(0.7, rate()) }).catch((e) => {
+    tts.speak(clean, { language: 'es', rate: Math.max(0.7, rateNow()) }).catch((e) => {
       if (e?.code === 'not_granted') { tts = null; onChange(); }
       if (e?.code !== 'viewer_stopped' && e?.code !== 'busy') onFail();
     });
@@ -97,7 +97,11 @@ export function createSpeech({ rate = () => 0.9, onChange = () => {}, onIssue = 
 
   // Inside Claude the host voice is the reliable one (mobile app web views often have no system voice);
   // elsewhere the browser's own voice is used.
-  function speak(text) {
+  // rateOverride: a one-off speed (slow listening); otherwise the learner's setting.
+  let override = null;
+  const rateNow = () => override ?? rate();
+  function speak(text, rateOverride = null) {
+    override = rateOverride;
     const clean = text.replace(/\.\.\./g, ' ').replace(/[«»]/g, '');
     fellBack = false;
     if (tts) { fellBack = true; speakHost(clean, () => (synth ? speakSynth(clean) : onIssue('silent'))); return; }

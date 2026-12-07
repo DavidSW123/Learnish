@@ -1,9 +1,9 @@
 // Offline support for the installed app. Bump VERSION when files change.
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = `espanol-rapido-${VERSION}`;
 const FILES = [
   './', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest',
-  'lib/translit.js', 'lib/srs.js', 'lib/conjugate.js', 'lib/match.js', 'lib/speech.js', 'lib/tutor.js', 'lib/sync.js',
+  'lib/translit.js', 'lib/srs.js', 'lib/conjugate.js', 'lib/match.js', 'lib/speech.js', 'lib/tutor.js', 'lib/sync.js', 'lib/sounds.js',
   'data/words.js', 'data/phrases.js', 'data/lessons.js', 'data/dialogues.js', 'data/i18n.js', 'data/readings.js', 'data/dialogues_more.js', 'data/lessons_more.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
 ];

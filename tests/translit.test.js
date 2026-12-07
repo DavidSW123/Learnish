@@ -47,3 +47,33 @@ test('ui diphthong glides on the u, and r trills at the start of a word', () => 
   assert.equal(translit('reloj', 'ru'), `ррело${A}х`);
   assert.equal(translit('pero', 'ru'), `пе${A}ро`);
 });
+
+test('syllables follow Spanish rules', async () => {
+  const { syllables } = await import('../src/lib/translit.js');
+  const cases = {
+    mañana: 'ma-ña-na', gracias: 'gra-cias', España: 'Es-pa-ña', perro: 'pe-rro', hablar: 'ha-blar',
+    ciudad: 'ciu-dad', guitarra: 'gui-ta-rra', ayuntamiento: 'a-yun-ta-mien-to', instituto: 'ins-ti-tu-to',
+    construir: 'cons-truir', leer: 'le-er', 'día': 'dí-a', coche: 'co-che', calle: 'ca-lle', examen: 'e-xa-men',
+    hospital: 'hos-pi-tal', doctor: 'doc-tor', 'pequeño': 'pe-que-ño', 'aquí': 'a-quí', sol: 'sol', ahora: 'a-ho-ra',
+    'miércoles': 'miér-co-les', comprar: 'com-prar', 'Alyona': 'Al-yo-na',
+  };
+  for (const [w, exp] of Object.entries(cases)) assert.equal(syllables(w).join('-'), exp, w);
+});
+
+test('pronunciation tips name the tricky letters of a word', async () => {
+  const { soundTips } = await import('../src/lib/sounds.js');
+  assert.deepEqual(soundTips('la llave').filter((x) => x === 'lly'), ['lly']);
+  assert.ok(soundTips('jamón').includes('j') && soundTips('jamón').includes('acc'));
+  assert.ok(soundTips('guitarra').includes('gue') && !soundTips('guitarra').includes('g'));
+  assert.ok(soundTips('el perro').includes('rr') && soundTips('rojo').includes('rr'));
+  assert.ok(!soundTips('pero').includes('rr'));
+  assert.ok(soundTips('hola').includes('h') && !soundTips('coche').includes('h'));
+  assert.ok(soundTips('cinco').includes('z') && soundTips('casa').length >= 0 && !soundTips('casa').includes('z'));
+  assert.ok(soundTips('todo').includes('o'));
+});
+
+test('a one-syllable word has no unstressed o', async () => {
+  const { soundTips } = await import('../src/lib/sounds.js');
+  assert.ok(!soundTips('yo').includes('o'));
+  assert.ok(!soundTips('sol').includes('o'));
+});

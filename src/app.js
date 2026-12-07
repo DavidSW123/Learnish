@@ -3,7 +3,8 @@ import { PHRASES, SITUATIONS } from './data/phrases.js';
 import { LESSONS } from './data/lessons.js';
 import { DIALOGUES, FREE_CHAT } from './data/dialogues.js';
 import { t, pick, LANGS, PLAN } from './data/i18n.js';
-import { translit, stressIndex, nuclei } from './lib/translit.js';
+import { translit, stressIndex, nuclei, syllables } from './lib/translit.js';
+import { soundTips } from './lib/sounds.js';
 import { dayStr, addDays, review, nextInterval, buildQueue, streak, AGAIN, HARD, GOOD, EASY } from './lib/srs.js';
 import { conjugate, PERSONS, DRILL_VERBS, TENSES } from './lib/conjugate.js';
 import { READINGS } from './data/readings.js';
@@ -16,7 +17,7 @@ import { CLAUDE_URL } from './config.js';
 {
   const KEY = 'espanol-rapido-v1';
   const inClaude = !!window.claude?.use;
-  const VIEWS = ['today', 'practice', 'dialogues', 'reading', 'grammar', 'phrases', 'plan'].filter((v) => v !== 'reading' || READINGS.length);
+  const VIEWS = ['today', 'pron', 'practice', 'dialogues', 'reading', 'grammar', 'phrases', 'plan'].filter((v) => v !== 'reading' || READINGS.length);
   const ALL = [...WORDS, ...PHRASES];
   const BY_ID = Object.fromEntries(ALL.map((x) => [x.id, x]));
   const IDX = { uk: 1, ru: 2, en: 3 };
@@ -104,7 +105,7 @@ import { CLAUDE_URL } from './config.js';
     onChange: () => softRender(),
     onIssue: () => { if (Date.now() - lastIssue > 30000) { lastIssue = Date.now(); alertNote(tr('noSound'), 12000); } },
   });
-  const say = (text) => SP.speak(text);
+  const say = (text, rate) => SP.speak(text, rate ?? null);
   const sayBtn = (text, icon = false) => (SP.canSpeak()
     ? `<button type="button" class="say${icon ? ' icon' : ''}" data-say="${esc(text)}" aria-label="${esc(tr('listen'))}">${SPEAKER}${icon ? '' : esc(tr('listen'))}</button>` : '');
   let mic = null; // { ctx, live }
@@ -545,6 +546,7 @@ import { CLAUDE_URL } from './config.js';
     let target = '';
     if (ctx === 'card') target = BY_ID[queue[0]]?.es || '';
     if (ctx === 'speak') target = P.q.it.es;
+    if (ctx === 'pron') target = pronItem()?.es || '';
     mic = { ctx, live: '' };
     SP.listen({
       onPartial: (text) => { if (mic) { mic.live = text; const el = $('micLive'); if (el) el.textContent = text; } },
@@ -563,6 +565,12 @@ import { CLAUDE_URL } from './config.js';
           D.heard = text;
         }
         if (ctx === 'ai' && A) A.draft = `${A.draft} ${text}`.trim();
+        if (ctx === 'pron') {
+          const it = pronItem();
+          const res = compare(target, text);
+          PR.said[it.id] = { text, res };
+          if (res.score >= 0.8 && !S.pronOk?.[it.id]) { S.pronOk = { ...(S.pronOk || {}), [it.id]: 1 }; save(); }
+        }
       },
       onEnd: (err) => {
         const was = mic;
@@ -578,12 +586,132 @@ import { CLAUDE_URL } from './config.js';
   let noteTimer = null;
   function alertNote(text, ms = 4000) {
     let el = $('toast');
-    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); }
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); el.addEventListener('click', () => { el.hidden = true; }); document.body.append(el); }
     el.textContent = text;
     el.hidden = false;
     clearTimeout(noteTimer);
     noteTimer = setTimeout(() => { el.hidden = true; }, ms);
   }
+
+  // ---------- pronunciation: a carousel of words to say out loud ----------
+  // Only a window of cards is in the page at a time; it moves as the learner swipes.
+  const WIN = 24;
+  let PR = { list: null, i: 0, start: 0, said: {}, auto: false, timer: null, seed: Math.random() };
+  function pronList() {
+    const deck = S.pronDeck || 'all';
+    if (deck === 'phrases') return PHRASES;
+    if (deck === 'mine') { const mine = ALL.filter((it) => S.cards[it.id]); return mine.length ? mine : WORDS; }
+    if (deck === 'hard') return WORDS.filter((w) => soundTips(w.es).some((x) => ['j', 'ge', 'lly', 'ñ', 'rr', 'z'].includes(x)));
+    if (deck === 'random') { let x = Math.floor(PR.seed * 2147483646) + 1; return WORDS.map((w) => { x = (x * 16807) % 2147483647; return [x, w]; }).sort((a, b) => a[0] - b[0]).map((p) => p[1]); }
+    return WORDS;
+  }
+  const pronItem = () => PR.list?.[PR.i];
+  function sylHTML(es) {
+    return es.split(/\s+/).map((w) => {
+      const core = w.replace(/[^a-záéíóúüñ]/gi, '');
+      if (!core) return esc(w);
+      const parts = syllables(core);
+      const k = nuclei(core).length > 1 ? stressIndex(core) : -1;
+      let pos = 0;
+      return parts.map((p) => { const on = k >= pos && k < pos + p.length; pos += p.length; return `<span class="${on ? 'syl on' : 'syl'}">${esc(p)}</span>`; }).join('<i>·</i>');
+    }).join('<span class="gap"></span>');
+  }
+  function pronCard(it, k) {
+    const said = PR.said[it.id];
+    const tips = soundTips(it.es).map((x) => tr('tip_' + x)).filter(Boolean);
+    const cur = k === PR.i;
+    return `<article class="pcard" aria-roledescription="slide" aria-label="${k + 1} / ${PR.list.length}">
+      <div class="pinner">
+        ${S.pronOk?.[it.id] ? '<span class="okmark big">✓</span>' : ''}
+        <div class="es${it.es.length > 18 ? ' long' : ''}">${esHTML(it.es)}</div>
+        ${it.es.split(/\s+/).some((w) => nuclei(w.toLowerCase()).length > 1) ? `<div class="syls" aria-label="${esc(tr('syll'))}">${sylHTML(it.es)}</div>` : ''}
+        ${L() === 'en' ? '' : `<div class="ptr">[${esc(translit(it.es, L())).replace(/(.)́/g, '<u>$1</u>')}]</div>`}
+        <div class="mean">${esc(meaning(it))}</div>
+        ${tips.length ? `<ul class="tips">${tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        <div class="row pbtns">${sayBtn(it.es)}${SP.canSpeak() ? `<button type="button" class="say" data-slow="${esc(it.es)}">${SPEAKER}${esc(tr('slow'))}</button>` : ''}${cur ? micBtn('pron') : ''}</div>
+        ${cur ? micLive('pron') : ''}
+        ${said ? `<div class="feedback ${said.res.score >= 0.8 ? 'ok' : 'no'}">${esc(tr('youSaid'))}: «${esc(said.text)}»<div class="big-said">${matchHTML(it.es, said.res)}</div>${esc(tr('match'))}: ${Math.round(said.res.score * 100)}% · ${esc(said.res.score >= 0.8 ? tr('speakGood') : tr('speakTry'))}</div>` : ''}
+      </div></article>`;
+  }
+  function renderPron() {
+    if (!PR.list) {
+      PR.list = pronList();
+      const saved = S.pronI?.[S.pronDeck || 'all'] || 0;
+      PR.i = Math.min(saved, PR.list.length - 1);
+    }
+    const n = PR.list.length;
+    PR.start = Math.max(0, Math.min(PR.i - Math.floor(WIN / 3), n - WIN));
+    const end = Math.min(n, PR.start + WIN);
+    const decks = [['all', 'pdAll'], ['mine', 'pdMine'], ['hard', 'pdHard'], ['phrases', 'pdPhrases'], ['random', 'pdRandom']]
+      .map(([v, k]) => `<option value="${v}" ${(S.pronDeck || 'all') === v ? 'selected' : ''}>${esc(tr(k))}</option>`).join('');
+    const ok = Object.keys(S.pronOk || {}).length;
+    const noMine = (S.pronDeck === 'mine' && !Object.keys(S.cards).length) ? `<p class="hint">${esc(tr('noMine'))}</p>` : '';
+    $('v-pron').innerHTML = `<div class="pronhead"><div><h2>${esc(tr('pron'))}</h2><p class="muted lead">${esc(tr('pronLead'))}</p></div>
+        <div class="pstats"><b>${ok}</b><span>${esc(tr('pronOk'))}</span></div></div>
+      <div class="ptools"><label class="lvl" for="pronDeck">${esc(tr('pronDeck'))}</label><select id="pronDeck">${decks}</select>
+        ${SP.canSpeak() ? `<button type="button" class="btn${PR.auto ? ' alt' : ''}" data-act="auto">${PR.auto ? esc(tr('autoStop')) : '▶ ' + esc(tr('autoStart'))}</button>` : ''}</div>
+      ${PR.auto ? `<p class="hint">${esc(tr('autoHint'))}</p>` : ''}${noMine}
+      <div class="pstage">
+        <div class="carousel" id="pronCar" tabindex="0" aria-label="${esc(tr('pron'))}">${PR.list.slice(PR.start, end).map((it, j) => pronCard(it, PR.start + j)).join('')}</div>
+        <div class="pnav"><button type="button" class="btn alt" data-pgo="-1" ${PR.i === 0 ? 'disabled' : ''}>← ${esc(tr('prev'))}</button>
+          <span class="pcount" id="pronCount">${PR.i + 1} / ${n}</span>
+          <button type="button" class="btn" data-pgo="1" ${PR.i >= n - 1 ? 'disabled' : ''}>${esc(tr('next'))} →</button></div>
+      </div>`;
+    const car = $('pronCar');
+    car.scrollLeft = (PR.i - PR.start) * car.clientWidth;
+    let t = null;
+    car.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => settle(car), 120); }, { passive: true });
+    car.addEventListener('pointerdown', () => stopAuto(), { passive: true });
+  }
+  function landOn(i) {
+    PR.i = i;
+    S.pronI = { ...(S.pronI || {}), [S.pronDeck || 'all']: i };
+    save(false);
+  }
+  function settle(car) {
+    if (!car.isConnected) return;
+    const idx = PR.start + Math.round(car.scrollLeft / car.clientWidth);
+    if (idx === PR.i) return;
+    landOn(idx);
+    if (mic) SP.stop();
+    renderPron(); // re-centres the window of cards and moves the microphone to the new card
+    if (S.settings.autoplay && !PR.auto) say(pronItem().es);
+  }
+  // Buttons, arrow keys and automatic mode move one card at once (no animation), so fast presses all count;
+  // swiping uses the native scroller and settle() picks up where it stops.
+  function goPron(delta) {
+    const target = Math.max(0, Math.min(PR.list.length - 1, PR.i + delta));
+    if (target === PR.i) return;
+    if (mic) SP.stop();
+    landOn(target);
+    renderPron();
+    if (S.settings.autoplay && !PR.auto) say(pronItem().es);
+  }
+  // Hands-free: say the word, leave time to repeat it, move on.
+  function startAuto() {
+    PR.auto = true;
+    renderPron();
+    const step = () => {
+      if (!PR.auto || currentView() !== 'pron') return;
+      const it = pronItem();
+      say(it.es);
+      const speakMs = (700 + 85 * it.es.length) / S.settings.rate;
+      PR.timer = setTimeout(() => {
+        if (!PR.auto) return;
+        if (PR.i >= PR.list.length - 1) { stopAuto(); return; }
+        goPron(1);
+        PR.timer = setTimeout(step, 700);
+      }, speakMs + 2600);
+    };
+    step();
+  }
+  function stopAuto() {
+    if (!PR.auto) return;
+    PR.auto = false;
+    clearTimeout(PR.timer);
+    if (currentView() === 'pron') renderPron();
+  }
+  window.addEventListener('resize', () => { const car = $('pronCar'); if (car && currentView() === 'pron') car.scrollLeft = (PR.i - PR.start) * car.clientWidth; });
 
   // ---------- reading: graded texts ----------
   let R = null; // { id, open: Set of line indexes showing a translation, picked: { q: option } }
@@ -693,9 +821,9 @@ import { CLAUDE_URL } from './config.js';
     const v = currentView();
     renderChrome();
     VIEWS.forEach((x) => { $(`v-${x}`).hidden = x !== v; });
-    ({ today: renderToday, practice: renderPractice, dialogues: renderDialogues, reading: renderReading, grammar: renderGrammar, phrases: renderPhrases, plan: renderPlan })[v]();
+    ({ today: renderToday, practice: renderPractice, pron: renderPron, dialogues: renderDialogues, reading: renderReading, grammar: renderGrammar, phrases: renderPhrases, plan: renderPlan })[v]();
   }
-  window.addEventListener('hashchange', () => { if (mic) SP.stop(); render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { if (mic) SP.stop(); stopAuto(); render(); window.scrollTo(0, 0); });
 
   // ---------- events ----------
   document.addEventListener('click', (e) => {
@@ -718,6 +846,9 @@ import { CLAUDE_URL } from './config.js';
       if (G.picked === les.check.a && !S.done.includes(les.id)) { S.done.push(les.id); save(); }
       renderGrammar();
     } else if (d.sit) { S.sit = d.sit; query = ''; save(); renderPhrases(); }
+    else if (d.pgo) goPron(Number(d.pgo));
+    else if (d.slow) say(d.slow, 0.6);
+    else if (d.act === 'auto') { PR.auto ? stopAuto() : startAuto(); }
     else if (d.tense) { S.tense = d.tense; save(); startRound(); renderPractice(); }
     else if (d.read) { R = { id: d.read, open: new Set(), picked: {} }; renderReading(); window.scrollTo(0, 0); }
     else if (d.rline !== undefined) { const k = Number(d.rline); R.open.has(k) ? R.open.delete(k) : R.open.add(k); renderReading(); }
@@ -765,6 +896,7 @@ import { CLAUDE_URL } from './config.js';
     else if (id === 'sTr') s.translit = e.target.checked;
     else if (id === 'sAuto') s.autoplay = e.target.checked;
     else if (id === 'aiLevel') s.level = e.target.value;
+    else if (id === 'pronDeck') { stopAuto(); S.pronDeck = e.target.value; PR.list = null; save(); renderPron(); return; }
     else if (id === 'lessonSel') { S.lesson = e.target.value; save(); renderGrammar(); return; }
     else return;
     save();
@@ -787,6 +919,11 @@ import { CLAUDE_URL } from './config.js';
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('settings').hidden) { closeSettings(); return; }
     if (e.target.id === 'aiIn' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAI(e.target.value); return; }
+    if (currentView() === 'pron' && $('settings').hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopAuto(); goPron(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); goPron(-1); }
+      return;
+    }
     if (currentView() !== 'today' || !$('settings').hidden) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (!queue || !queue.length) return;

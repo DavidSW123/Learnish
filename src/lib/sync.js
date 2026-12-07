@@ -32,6 +32,7 @@ export function mergeState(local, remote) {
     done: [...new Set([...(local.done || []), ...(remote.done || [])])],
     dlg: { ...(remote.dlg || {}), ...(local.dlg || {}) },
     read: { ...(remote.read || {}), ...(local.read || {}) },
+    pronOk: { ...(remote.pronOk || {}), ...(local.pronOk || {}) },
     updated: Math.max(local.updated || 0, remote.updated || 0),
   };
 }
