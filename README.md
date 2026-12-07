@@ -1,4 +1,4 @@
-# spanish-for-ukrainians
+# Learnish
 
 **Español rápido** — una app web para que una persona que habla ucraniano, ruso o inglés aprenda español en el menor tiempo posible.
 
@@ -69,8 +69,8 @@ tests/              pruebas unitarias
 Requisitos: Node 20 o superior (solo para servir los archivos y pasar las pruebas).
 
 ```bash
-git clone https://github.com/<usuario>/spanish-for-ukrainians.git
-cd spanish-for-ukrainians
+git clone https://github.com/DavidSW123/Learnish.git
+cd Learnish
 npm test
 npm start          # sirve src/ en http://localhost:3000
 ```
@@ -79,7 +79,7 @@ Sin Node vale cualquier servidor estático, por ejemplo `python3 -m http.server 
 
 ### Publicarla en GitHub Pages e instalarla en el móvil
 
-El workflow `.github/workflows/pages.yml` pasa las pruebas y publica la carpeta `src/` en GitHub Pages en cada push a `main`. Solo hay que activarlo una vez: en el repositorio, **Settings → Pages → Build and deployment → Source: GitHub Actions**. La app queda en `https://<usuario>.github.io/spanish-for-ukrainians/`.
+El workflow `.github/workflows/pages.yml` pasa las pruebas y publica la carpeta `src/` en GitHub Pages en cada push a `main`. Solo hay que activarlo una vez: en el repositorio, **Settings → Pages → Build and deployment → Source: GitHub Actions**. La app queda en `https://davidsw123.github.io/Learnish/`.
 
 Es una PWA (`manifest.webmanifest` + `sw.js`):
 - **Android (Chrome):** menú ⋮ → *Instalar app*.
